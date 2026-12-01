@@ -1,0 +1,31 @@
+/* Project detail layout follows the e-commerce showcase. */
+html body main.iis-project-detail > .project-hero {
+  min-height:0!important; padding:clamp(28px,3.5vw,56px) 0!important; text-align:center!important;
+}
+html body main.iis-project-detail > .project-hero > .container {
+  box-sizing:border-box!important; width:min(1760px,calc(100% - var(--site-content-gutters,112px)))!important;
+  max-width:1760px!important; padding-inline:0!important; margin-inline:auto!important;
+}
+html body main.iis-project-detail > .project-hero h1 {
+  font:400 clamp(38px,5vw,88px)/1.12 Georgia,serif!important; letter-spacing:-.035em;
+  max-width:none!important; margin:16px auto 18px!important; text-align:center!important;
+  color:#102b43!important; text-wrap:balance;
+}
+html body main.iis-project-detail > .project-hero .summary {
+  font-size:clamp(18px,1.75vw,28px)!important; max-width:74ch!important; margin:0 auto 12px!important;
+  text-align:center!important; color:#102b43!important;
+}
+html body main.iis-project-detail > .project-hero .eyebrow {
+  font:600 13px/1.5 Arial,sans-serif!important; letter-spacing:.12em!important; text-transform:uppercase;
+  color:#087c88!important; text-align:center!important;
+}
+html body main.iis-project-detail > .project-hero .duration { margin:0 auto!important; text-align:center!important; }
+html body main.iis-project-detail > :is(.demo-section,.section,.project-record-layout) {padding-block:clamp(36px,5vw,76px)!important;}
+.iis-project-detail .numbered-section-label {display:block;border-bottom:1px solid #526d7b!important;padding-bottom:20px!important;margin:0 0 24px!important}
+.iis-project-detail > :is(.demo-section,.section) h2 {font-family:Georgia,serif;font-weight:400;line-height:1.2}
+.iis-project-detail .project-demo-video,.iis-project-detail .prototype-demo {margin:22px 0 0;width:100%;border:1px solid #a8c9e2;border-radius:9px;overflow:hidden}
+.iis-project-detail :is(.project-demo-video,.prototype-demo) :is(video,img) {display:block;width:100%;height:auto;max-height:740px;object-fit:contain}
+.iis-project-detail .demo-heading {display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap}
+.iis-project-detail .project-record-layout .v20-detail{padding:0;background:transparent;border:0;box-shadow:none}
+.iis-project-detail .project-record-layout .v20-detail-body{margin-top:20px}
+@media(max-width:600px){html body main.iis-project-detail > .project-hero h1{font-size:clamp(28px,7vw,44px)!important}}

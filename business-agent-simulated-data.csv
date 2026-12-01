@@ -1,0 +1,5 @@
+data_status,week,product_category,style,units_sold,end_of_week_stock,average_temperature_c
+SIMULATED,Previous,Down jackets,A,60,,14
+SIMULATED,Previous,Down jackets,B,40,,14
+SIMULATED,Last,Down jackets,A,34,8,10
+SIMULATED,Last,Down jackets,B,48,60,10

@@ -1,0 +1,23 @@
+/* Match the Home page content grid at every viewport width. */
+:root {
+  --site-content-max: 1760px;
+  --site-content-gutters: 112px;
+}
+@media (max-width: 1100px) {
+  :root { --site-content-gutters: 64px; }
+}
+@media (max-width: 600px) {
+  :root { --site-content-gutters: 36px; }
+}
+html body main .site-content-width.site-content-width,
+html body main #people > .site-content-width,
+html body main #lab-life-story .site-content-width,
+html body > footer > .site-content-width,
+html body > header:not(.site-header) > .site-content-width {
+  box-sizing: border-box !important;
+  width: min(var(--site-content-max), calc(100% - var(--site-content-gutters))) !important;
+  max-width: var(--site-content-max) !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+  min-width: 0;
+}
