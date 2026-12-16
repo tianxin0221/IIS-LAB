@@ -549,16 +549,16 @@ html body main > .tsbc-section > .container {
 <style>.numbered-section-label.numbered-section-label{display:block!important;box-sizing:border-box;width:100%;font:600 15px/1.5 Arial,sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:#000!important;border-bottom:1px solid #526d7b!important;padding-bottom:20px!important;margin:0 0 24px!important}#lab-life-story .life-chapter>.numbered-section-label{grid-column:1 / -1;margin-bottom:0!important}#lab-life-story .life-chapter{row-gap:24px}</style><link rel="stylesheet" href="site-content-margins.css"><link rel="stylesheet" href="project-detail-layout.css"><style>
 #tsbc-showcase{
   display:grid;
-  --tsbc-column-gap:clamp(24px,4vw,56px);
+  --tsbc-column-gap:clamp(18px,2vw,32px);padding:clamp(14px,2vw,32px);border-radius:16px;box-sizing:border-box;min-width:0;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  grid-template-areas:"background frameworks" "technology frameworks" "controls frameworks";
+  grid-template-areas:"background frameworks" "technology frameworks";
   align-items:start;
   gap:16px var(--tsbc-column-gap);
   margin-top:24px;
 }
-#tsbc-showcase .tsbc-technology-intro{grid-area:technology}
+#tsbc-showcase .tsbc-technology-intro{grid-area:technology;background:white;border:1px solid #c8dce8;border-radius:12px;padding:20px;min-width:0}
 #tsbc-showcase .tsbc-frameworks{grid-area:frameworks;display:grid;gap:16px}
-#tsbc-showcase .tsbc-panels{grid-area:controls;display:grid}
+#tsbc-showcase .tsbc-panels{background:#e2f2fc;border-radius:0 0 8px 8px;padding:16px}
 html body main .tsbc-section #tsbc-showcase .eyebrow{
   color:var(--teal)!important;
   font:700 13px/1.5 Arial,Helvetica,sans-serif!important;
@@ -566,16 +566,18 @@ html body main .tsbc-section #tsbc-showcase .eyebrow{
 }
 html body main .tsbc-section #tsbc-framework-heading{margin-bottom:0!important;text-align:center}
 #tsbc-showcase [hidden]{display:none!important}
-#tsbc-showcase .tsbc-tabs{display:flex;flex-wrap:wrap;gap:8px}
-#tsbc-showcase .tsbc-tabs button{font:inherit;font-size:18px;color:#102b43;background:#edf7ff;border:1px solid #a8c9e2;border-radius:6px;padding:6px 10px;cursor:pointer;text-align:left;overflow-wrap:anywhere}
-#tsbc-showcase .tsbc-tabs button[aria-selected=true]{background:#c5e2fa;border-color:#087c88}
-#tsbc-showcase article[role="tabpanel"]{
-  background-color:#edf7ff!important;
-  border:1px solid #a8c9e2;
-  border-radius:10px;
-  padding:clamp(16px,2vw,26px);
-}
+#tsbc-showcase .tsbc-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 0}
+#tsbc-showcase .tsbc-tabs button{border:0;border-radius:7px;background:#f1f6fa;color:#395269;font:600 14px/1.35 Arial,sans-serif;padding:10px 6px;cursor:pointer;overflow-wrap:anywhere}
+#tsbc-showcase .tsbc-tabs button:hover{background:#eaf5fc}
+#tsbc-showcase .tsbc-tabs button[aria-selected=true]{border-radius:7px 7px 0 0;color:#155779;background:#e2f2fc}
+#tsbc-showcase .tsbc-tabs button:focus-visible{outline:2px solid #087c88;outline-offset:-3px}
+#tsbc-showcase .tsbc-panels article{background:transparent;border:0;padding:0;margin:0}
+#tsbc-showcase .tsbc-panels ul{margin:0;padding-left:20px}
+@media(max-width:560px){#tsbc-showcase .tsbc-technology-intro{padding:12px}#tsbc-showcase .tsbc-tabs{gap:3px}#tsbc-showcase .tsbc-tabs button{font-size:13px;padding:9px 2px}}
+
 #tsbc-showcase .tsbc-background{grid-area:background}
+#tsbc-showcase .tsbc-background .tsbc-key-points{background:#fff;border-radius:12px;padding:18px 20px 18px 38px;margin:14px 0 0}
+#tsbc-showcase .tsbc-gallery{padding:clamp(10px,1.3vw,20px);border-radius:12px;box-sizing:border-box;min-width:0}#tsbc-showcase .tsbc-frameworks{min-width:0}
 .tsbc-key-points,#tsbc-showcase article ul{
   margin:0;
   padding-inline-start:1.25em;
@@ -596,7 +598,7 @@ html body main .tsbc-section #tsbc-framework-heading{margin-bottom:0!important;t
 @media(max-width:900px){
   #tsbc-showcase{
     grid-template-columns:minmax(0,1fr);
-    grid-template-areas:"background" "technology" "controls" "frameworks";
+    grid-template-areas:"background" "technology" "frameworks";
   }
 }
 #tsbc-showcase .tsbc-gallery figure{width:min(90%,680px);margin-inline:auto}
@@ -615,22 +617,29 @@ html body main .tsbc-section #tsbc-framework-heading{margin-bottom:0!important;t
     border-inline-start:1px solid #a8c9e2;
   }
 }
-</style></head><body>
-<header class="site-header"><div class="site-header-inner"><a class="site-header-brand" href="index.html"><img alt="IIS Lab logo" src="iis-lab-logo.svg"/> </a><button aria-expanded="false" aria-label="Toggle navigation" class="site-header-toggle" id="menu">☰</button><nav aria-label="Main navigation" class="site-header-links" id="navlinks"><a href="index.html">Home</a><a class="active" aria-current="page" href="iislab_projects.html">Research</a><a href="iislab_people.html">People</a><a href="iislab_publications.html">Publications</a><a href="iislab_life.html">Lab Life</a><a href="iislab_contact.html">Join Us</a></nav></div></header>
-<main class="iis-project-detail"><section class="project-hero"><div class="container site-content-width"><div class="eyebrow">IIS LAB / PROJECT SHOWCASE</div><h1>Time-Series Blockchain</h1><p class="summary">Trustworthy and verifiable storage for continuously generated single-stream and multimodal time-series data.</p><p class="duration"><b>Started</b> January 2025</p></div></section>
+#tsbc-showcase .tsbc-gallery{display:grid;grid-template-rows:1fr auto;align-items:center;gap:12px}
+.framework-nav{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:10px;text-align:center;font-size:14px;color:#39586b}
+.framework-nav button{background:#e2f2fc;color:#086e78;border:1px solid #a8c9e2;border-radius:50%;height:40px;font-size:22px;cursor:pointer}
+.framework-nav button:hover,.framework-nav button:focus-visible{background:#086e78;color:white}</style></head><body>
+<header class="site-header"><div class="site-header-inner"><a class="site-header-brand" href="index.html"><img alt="IIS Lab logo" src="iis-lab-logo.svg"/> </a><button aria-expanded="false" aria-label="Toggle navigation" class="site-header-toggle" id="menu">☰</button><nav aria-label="Main navigation" class="site-header-links" id="navlinks"><a href="index.html">Home</a><a class="active" aria-current="page" href="iislab_projects.html">Research</a><a href="iislab_publications.html">Publications</a><a href="iislab_people.html">People</a><a href="iislab_life.html">Lab Life</a></nav></div></header>
+<main class="iis-project-detail"><section class="project-hero"><div class="container site-content-width"><div class="eyebrow">IIS LAB / PROJECT SHOWCASE</div><h1>Time-Series Blockchain</h1><p class="summary">Trustworthy and verifiable storage for time-series data.</p><p class="duration"><b>Started</b> January 2025</p></div></section>
 <section class="demo-section" id="demo"><div class="container site-content-width"><div class="numbered-section-label eyebrow" style="margin-bottom:12px">01 / PROJECT DEMO</div><div class="demo-heading"><h2>See the system in action</h2></div><figure class="project-demo-video"><video controls playsinline preload="metadata" aria-label="Time-Series Blockchain project demonstration"><source src="tsbc-demo.mp4" type="video/mp4">Your browser does not support embedded video. <a href="tsbc-demo.mp4">Download the demonstration</a>.</video></figure></div></section>
-<section class="section tsbc-section"><div class="container site-content-width"><div class="numbered-section-label eyebrow">02 / SYSTEM OVERVIEW</div><div id="tsbc-showcase"><div class="tsbc-background"><div class="eyebrow">BACKGROUND &amp; OBJECTIVES</div><h2>Trustworthy storage for industrial time-series data</h2><ul class="tsbc-key-points">
-<li>Equipment monitoring and digital twins generate multiple types of time-series data.</li>
-<li>TSBC preserves data integrity, order, continuity and completeness within and across data streams.</li>
-<li>External parties can verify these properties without seeing raw data, supporting long-term storage, sharing and traceability.</li>
-</ul></div><div class="tsbc-technology-intro"><div class="eyebrow">CORE TECHNOLOGIES</div><div class="tsbc-tabs" role="tablist" aria-label="Core technologies"><button type="button" id="ts-tab-0" role="tab" aria-controls="ts-panel-0" aria-selected="true" tabindex="0">Time-Series Zero-Knowledge Proof</button><button type="button" id="ts-tab-1" role="tab" aria-controls="ts-panel-1" aria-selected="false" tabindex="-1">Incremental folding</button><button type="button" id="ts-tab-2" role="tab" aria-controls="ts-panel-2" aria-selected="false" tabindex="-1">Timestamp anchoring</button></div></div><div class="tsbc-panels"><article role="tabpanel" id="ts-panel-0" aria-labelledby="ts-tab-0"><h3>Time-Series Zero-Knowledge Proof</h3><ul><li>TS-ZKP encodes data integrity and temporal properties within and across modalities as circuit constraints, enabling verification without revealing raw records.</li><li>For industrial monitoring and digital twins, this lets an independent party check ordering, continuity and completeness within a stream or across different data types.</li></ul></article><article role="tabpanel" id="ts-panel-1" aria-labelledby="ts-tab-1" hidden><h3>Incremental folding</h3><ul><li>Valid transitions across consecutive time windows accumulate into a succinct proof. A single on-chain proof can verify multiple windows and amortize cumulative verification costs.</li><li>By folding each valid transition into the accumulated state, TSBC spreads the on-chain verification cost across multiple time windows.</li></ul></article><article role="tabpanel" id="ts-panel-2" aria-labelledby="ts-tab-2" hidden><h3>Timestamp anchoring</h3><ul><li>Verified time-series progress is linked to consensus-backed ledger time, providing temporal evidence within clock uncertainty and anchoring delay constraints.</li><li>The link is bounded by clock uncertainty and the delay before anchoring. It provides traceable timing evidence for later verification.</li></ul></article></div>
+<section class="section tsbc-section"><div class="container site-content-width"><div class="numbered-section-label eyebrow">02 / SYSTEM OVERVIEW</div><div id="tsbc-showcase" style="background-color:#E2F2FC!important"><div class="tsbc-background"><div class="eyebrow">BACKGROUND &amp; OBJECTIVES</div><h2>Trustworthy storage for time-series data</h2><ul class="tsbc-key-points">
+<li>Massive volumes of time-series data require trustworthy long-term storage to support data sharing and traceability.</li>
+<li>TSBC preserves the temporal structure of individual data streams and the timing relationships between them.</li>
+<li>External parties can verify these properties without accessing the raw data.</li>
+</ul></div><div class="tsbc-technology-intro" style="background-color:#fff!important"><div class="eyebrow">CORE TECHNOLOGIES</div><div class="tsbc-tabs" role="tablist" aria-label="Core technologies"><button type="button" id="ts-tab-0" role="tab" aria-controls="ts-panel-0" aria-selected="true" tabindex="0">Time-Series Zero-Knowledge Proof</button><button type="button" id="ts-tab-1" role="tab" aria-controls="ts-panel-1" aria-selected="false" tabindex="-1">Incremental folding</button><button type="button" id="ts-tab-2" role="tab" aria-controls="ts-panel-2" aria-selected="false" tabindex="-1">Timestamp anchoring</button></div><div class="tsbc-panels"><article role="tabpanel" style="background-color:transparent!important" id="ts-panel-0" aria-labelledby="ts-tab-0"><ul><li>TS-ZKP encodes data integrity and temporal structure as constraints in a zero-knowledge circuit.</li><li>An independent verifier can check the order, continuity and completeness of records within and across streams without accessing the raw data.</li></ul></article><article role="tabpanel" style="background-color:transparent!important" id="ts-panel-1" aria-labelledby="ts-tab-1" hidden><ul><li>TSBC updates a single proof as it validates each transition between consecutive time windows.</li><li>One on-chain verification covers multiple windows, reducing the average verification cost per window.</li></ul></article><article role="tabpanel" style="background-color:transparent!important" id="ts-panel-2" aria-labelledby="ts-tab-2" hidden><ul><li>TSBC links verified progress in a data stream to a ledger timestamp established by blockchain consensus.</li><li>Clock uncertainty and the delay before anchoring limit how precisely a verifier can establish when the data was recorded.</li></ul></article></div></div>
 <div class="tsbc-frameworks"><div><div class="eyebrow">SYSTEM FRAMEWORKS</div><h2 id="tsbc-framework-heading">From single-stream to multimodal data</h2></div>
-<section class="tsbc-gallery" aria-labelledby="tsbc-framework-heading"><figure><a href="tsbc-framework.pdf" target="_blank" rel="noopener"><img src="tsbc-framework.png" alt="TSBC framework showing off-circuit commitments, temporal ZKP constraints and blockchain timestamp anchoring" loading="lazy"></a></figure><figure hidden><a href="tsbc-multimodal-framework.pdf" target="_blank" rel="noopener"><img src="tsbc-multimodal-framework.png" alt="Multimodal TSBC architecture connecting video, audio, text and sensor data through zero-knowledge proofs, folding and anchoring" loading="lazy"></a></figure></section></div></div>
+<section style="background-color:#fff!important" class="tsbc-gallery" aria-labelledby="tsbc-framework-heading"><figure><a href="tsbc-framework.pdf" target="_blank" rel="noopener"><img src="tsbc-framework.png" alt="TSBC framework showing off-circuit commitments, temporal ZKP constraints and blockchain timestamp anchoring" loading="lazy"></a></figure><figure hidden><a href="tsbc-multimodal-framework.pdf" target="_blank" rel="noopener"><img src="tsbc-multimodal-framework.png" alt="Multimodal TSBC architecture connecting video, audio, text and sensor data through zero-knowledge proofs, folding and anchoring" loading="lazy"></a></figure><div class="framework-nav">
+<button type="button" aria-label="Previous framework">←</button>
+<span>1 / 2 · Single-stream TSBC</span>
+<button type="button" aria-label="Next framework">→</button>
+</div></section></div></div>
 </div></section>
 
 <section class="section tsbc-section"><div class="container site-content-width"><div class="numbered-section-label eyebrow">03 / PROJECT STAGES</div><h2>From trustworthy storage to hardware acceleration</h2>
 <ol class="tsbc-stages">
-<li><span>January 2025</span><h3>Project started</h3><p>Develop trustworthy and independently verifiable time-series storage for industrial applications.</p></li>
+<li><span>January 2025</span><h3>Project started</h3><p>Develop trustworthy and independently verifiable storage for time-series data.</p></li>
 <li><span>Completed research</span><h3>Single-stream and multimodal storage</h3><p>Trustworthy storage research has been completed for TSBC and Multimodal TSBC.</p></li>
 <li><span>Planned by December 2026</span><h3>Hardware-based acceleration</h3><p>The next stage focuses on automated acceleration of the TSBC system using hardware.</p></li>
 </ol><a href="iislab_projects.html#r54-blockchain">View Blockchain projects ↗</a></div></section></main><footer><div class="container site-content-width">© 2026 IIS Lab · The Hong Kong Polytechnic University</div></footer><style id="uniform-light-blue-page-theme">
@@ -647,8 +656,18 @@ tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>select(i));tab.addEventL
 const gallery=root.querySelector('.tsbc-gallery'), figures=[...gallery.querySelectorAll('figure')];
 let index=0,timer,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function stop(){clearInterval(timer);}
-function start(){stop();if(!paused&&!document.hidden&&!gallery.matches(':hover,:focus-within'))timer=setInterval(()=>{figures[index].hidden=true;index=(index+1)%figures.length;figures[index].hidden=false;},5000);}
-
+const label=gallery.querySelector('.framework-nav span');
+const names=['Single-stream TSBC','Multimodal TSBC'];
+function move(step){
+  figures[index].hidden=true;
+  index=(index+step+figures.length)%figures.length;
+  figures[index].hidden=false;
+  label.textContent=(index+1)+' / '+figures.length+' · '+names[index];
+}
+gallery.querySelectorAll('.framework-nav button').forEach((button,i)=>{
+  button.addEventListener('click',()=>{stop();move(i?1:-1);});
+});
+function start(){stop();if(!paused&&!document.hidden&&!gallery.matches(':hover,:focus-within'))timer=setInterval(()=>move(1),5000);}
 gallery.addEventListener('mouseenter',stop);gallery.addEventListener('mouseleave',start);gallery.addEventListener('focusin',stop);gallery.addEventListener('focusout',()=>setTimeout(start,0));document.addEventListener('visibilitychange',start);start();
 })();
 </script></body></html>

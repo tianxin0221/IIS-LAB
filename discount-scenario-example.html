@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discount Scenario Demo | Fictional Example</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf7ff;color:#17344c;font-family:"Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-size:17px}
+main{max-width:1440px;margin:auto;padding:28px 42px 25px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #d8e5ee;padding-bottom:17px;margin-bottom:18px}
+h1{font-size:31px;margin:0 0 8px;font-weight:700;letter-spacing:.5px}.subtitle{color:#536c80;font-size:16px}.badge{padding:8px 12px;border-radius:6px;background:#e4f0f9;color:#265d89;font-size:15px;white-space:nowrap}
+.product{display:flex;justify-content:space-between;gap:18px;align-items:center;margin:0 0 15px}.product h2{font-size:22px;margin:0;font-weight:650}.product p{margin:4px 0 0;color:#647b8e;font-size:15px}.controls{display:flex;align-items:center;gap:6px;padding:4px;border:1px solid #c6d6e2;background:#fff;border-radius:8px}.controls button{font:inherit;font-size:15px;color:#36546d;border:0;background:transparent;padding:7px 13px;border-radius:5px;cursor:pointer}.controls button.active{background:#155779;color:#fff}
+.cards{display:grid;grid-template-columns:1fr 1.17fr 1.22fr 1.1fr;gap:12px;margin-bottom:16px}.card{background:#fff;border:1px solid #d7e3ec;border-radius:10px;padding:17px 18px}.label{font-size:15px;color:#526d82;margin-bottom:10px}.change{font-size:25px;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}.change .old{font-weight:500;color:#526d82}.change .arrow{font-weight:400;font-size:21px;color:#7b94a6;margin:0 5px}.good{color:#17765f;font-size:15px;font-weight:600;margin-top:8px}.detail{color:#526d82;font-size:14px;margin-top:6px}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}.panel{background:#fff;border:1px solid #d7e3ec;border-radius:10px;padding:16px 19px 18px;min-width:0}.panel h3{font-size:19px;font-weight:650;margin:0 0 6px}.sub{font-size:14px;color:#60798b;margin:0 0 13px}.key{display:flex;gap:18px;font-size:14px;color:#3c5366;margin-bottom:13px}.key span{display:flex;align-items:center;gap:7px}.key i{display:inline-block;width:19px;height:3px;border-radius:2px}
+#historical svg{width:100%;height:auto;display:block}#historical text{font-size:12.8px;fill:#405f77}#historical{margin:7px 0 1px}.forecast-note{font-size:14px;color:#557084;margin:8px 0 0}
+.comparison{position:relative;margin-top:20px}.barrow{margin-bottom:20px}.barrow .bar-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:15px}.barrow .bar-label b{font-size:18px;font-variant-numeric:tabular-nums}.bartrack{position:relative;background:#e2eff8;height:25px;border-radius:5px}.bar{height:100%;border-radius:5px;background:#598eb0;transition:opacity .2s}.bar.new{background:#087c88}.mark{position:absolute;left:var(--target-pct);top:-3px;bottom:-3px;border-left:2px dashed #087c88;z-index:2}.target{text-align:right;color:#3d6e91;font-size:14px;margin-top:1px}.foot{margin-top:15px;padding:13px 16px;border-radius:8px;border:1px solid #d7e3ec;background:#fff;display:flex;gap:22px;align-items:center;justify-content:space-between;font-size:15px}.foot strong{font-weight:650;color:#1b536e}.note{font-size:12px;color:#62798b;margin-top:8px;line-height:1.45}.status{margin-top:9px;display:inline-block;background:#eaf6f1;color:#13775c;border-radius:5px;padding:5px 10px;font-size:14px;font-weight:650}
+@media(max-width:980px){main{padding:18px}.cards{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.product{align-items:flex-start;flex-wrap:wrap}.foot{flex-wrap:wrap}.change{font-size:22px}header{flex-wrap:wrap;gap:8px}}
+@media(max-width:620px){main{padding:12px}.cards{grid-template-columns:1fr}.controls{flex-wrap:wrap}.change{white-space:normal}}
+main#embedded:target{max-width:none;margin:0;padding:0}
+</style></head><body><main id="embedded">
+<header><div><h1>Single-Product Discount Scenario</h1><div class="subtitle">Compare pricing scenarios using sales forecasts and historical price response under the same supply assumptions.</div></div><span class="badge">Fictional example · Next 7 days</span></header>
+<div class="product"><div><h2>IIS Tmall Flagship Store · DEMO-001</h2><p>Lightweight outdoor hoodie · 7-day sales target of 100 units</p></div><div class="controls" role="group" aria-label="Choose a pricing scenario"><button id="baseBtn" type="button" aria-pressed="false">Keep current price</button><button id="optBtn" type="button" class="active" aria-pressed="true">20% off</button></div></div>
+<div class="cards">
+<div class="card"><div class="label">Recent selling price (reference)</div><div class="change"><span class="old">¥250.00</span><span class="arrow">→</span><span>¥200.00</span></div><div class="good">20% price reduction</div></div>
+<div class="card"><div class="label">Forecast units sold in 7 days</div><div class="change"><span class="old">80</span><span class="arrow">→</span><span>112 units</span></div><div class="good">Up 32 units (+40%)</div></div>
+<div class="card"><div class="label">Forecast sales revenue in 7 days</div><div class="change"><span class="old">¥20,000.00</span><span class="arrow">→</span><span>¥22,400.00</span></div><div class="good">Up ¥2,400.00 (+12%)</div></div>
+<div class="card"><div class="label">Share of unit sales target</div><div class="change"><span class="old" id="old-ratio"></span><span class="arrow">→</span><span id="new-ratio"></span></div><div class="good">Only the discount scenario is projected to meet the target</div></div>
+</div>
+<div class="grid">
+<section class="panel"><h3>Weekly Sales Trends · Simulated Data</h3><p class="sub">Each point covers 7 days. The last point shows next week’s forecast at the current price.</p><div class="key"><span><i style="background:#2375a4"></i>Model forecast</span><span><i style="height:0;border-top:3px dashed #087c88"></i>Simulated net sales</span></div><div id="historical"></div><p class="forecast-note">Simulated net sales were 76 units last week. At the current price, next week’s forecast is 80 units.</p></section>
+<section class="panel"><h3>Forecast Sales by Pricing Scenario</h3><p class="sub">Compare both prices for the same product over the same 7-day period.</p><div class="comparison">
+<div class="barrow"><div class="bar-label"><span>Keep current price</span><b>80 units</b></div><div class="bartrack"><div class="bar" id="baseBar"></div><div class="mark"></div></div></div>
+<div class="barrow"><div class="bar-label"><span>20% off</span><b>112 units</b></div><div class="bartrack"><div class="bar new" id="optBar"></div><div class="mark"></div></div></div>
+<div class="target">Dashed line marks the 7-day target of 100 units</div>
+</div><div class="status" id="scenarioStatus">20% off is projected to meet the target</div></section>
+</div>
+
+<div class="note">The store, product code, prices, sales volumes and forecasts are fictional. Forecast revenue equals the example unit price multiplied by forecast units sold.</div>
+</main><script>
+const demo={"weekEnds":["Week 1","Week 2","Week 3","Week 4","Week 5","Week 6","Week 7","Week 8"],"history_forecast":[52,58,57,63,68,70,75],"history_actual":[49,60,53,65,62,73,76],"forecast_units":80,"baseQty":80,"optQty":112,"target":100};
+const weekEnds=demo.weekEnds,unit='units';
+const valid=v=>v!==null&&v!==undefined&&Number.isFinite(Number(v)),fmt=v=>Number(v).toLocaleString('en-US',{maximumFractionDigits:2}),dayLabel=v=>v,esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function lineChart(prediction,actual){
+  const span=Math.max(1,...actual.filter(valid),...prediction.filter(valid)),low=Math.min(0,...actual.filter(valid)),step=(span-low)/4;
+  const W=900,H=280,L=70,T=16,R=23,B=40,X=i=>L+(W-L-R)*i/(weekEnds.length-1),Y=v=>T+(H-T-B)*(span-v)/(span-low);
+  let out='<svg viewBox="0 0 900 280" role="img" aria-label="Weekly sales forecast and simulated net sales">';
+  for(let i=0;i<=4;i++){const v=low+i*step;out+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#c7deee"/><text x="'+(L-9)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+esc(fmt(v))+'</text>';}
+  weekEnds.forEach((day,i)=>out+='<text x="'+X(i)+'" y="'+(H-12)+'" text-anchor="middle">'+dayLabel(day)+'</text>');
+  for(const [values,color] of [[prediction,'#2375a4'],[actual,'#087c88']]){
+    let path='',connected=false;
+    values.forEach((v,i)=>{if(!valid(v)){connected=false;return;}path+=(connected?'L':'M')+X(i)+' '+Y(v)+' ';connected=true;});
+    out+='<path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="2.7"'+(color==='#087c88'?' stroke-dasharray="7 4"':'')+'/>';
+    values.forEach((v,i)=>{if(valid(v))out+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3.3" fill="'+color+'"><title>'+dayLabel(weekEnds[i])+' '+fmt(v)+' '+esc(unit)+'</title></circle>';});
+  }
+  return out+'</svg>';
+}
+document.getElementById('historical').innerHTML=lineChart([...demo.history_forecast,demo.forecast_units],[...demo.history_actual,null]);
+const max=Math.max(demo.optQty,demo.target)*1.07;
+document.getElementById('baseBar').style.width=(100*demo.baseQty/max)+'%';
+document.getElementById('optBar').style.width=(100*demo.optQty/max)+'%';
+document.querySelector('.comparison').style.setProperty('--target-pct',(100*demo.target/max)+'%');
+document.getElementById('old-ratio').textContent=(100*demo.baseQty/demo.target).toFixed(1)+'%';
+document.getElementById('new-ratio').textContent=(100*demo.optQty/demo.target).toFixed(1)+'%';
+function selectScenario(opt){
+const b=document.getElementById('baseBtn'), o=document.getElementById('optBtn');
+b.classList.toggle('active',!opt);o.classList.toggle('active',opt);
+b.setAttribute('aria-pressed',String(!opt));o.setAttribute('aria-pressed',String(opt));
+document.getElementById('baseBar').style.opacity=opt?'.72':'1';
+document.getElementById('optBar').style.opacity=opt?'1':'.45';
+const s=document.getElementById('scenarioStatus');s.textContent=opt?'20% off is projected to meet the target':'The current price is projected to fall short of the target';
+s.style.background=opt?'#eaf6f1':'#fcf1e5';s.style.color=opt?'#13775c':'#3d6e91';
+}
+document.getElementById('baseBtn').onclick=()=>selectScenario(false);document.getElementById('optBtn').onclick=()=>selectScenario(true);selectScenario(true);
+if (location.hash === '#embedded' && window.parent !== window) {
+  const content = document.getElementById('embedded');
+  new ResizeObserver(() => {
+    const height = Math.ceil(content.getBoundingClientRect().height);
+    window.parent.postMessage({type: 'discount-demo-height', height}, '*');
+  }).observe(content);
+}
+</script></body></html>

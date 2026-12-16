@@ -7,7 +7,7 @@ html body main.iis-project-detail > .project-hero > .container {
   max-width:1760px!important; padding-inline:0!important; margin-inline:auto!important;
 }
 html body main.iis-project-detail > .project-hero h1 {
-  font:400 clamp(38px,5vw,88px)/1.12 Georgia,serif!important; letter-spacing:-.035em;
+  font:400 var(--project-title-size)/1.12 Georgia,serif!important; letter-spacing:-.035em;
   max-width:none!important; margin:16px auto 18px!important; text-align:center!important;
   color:#102b43!important; text-wrap:balance;
 }
@@ -28,4 +28,4 @@ html body main.iis-project-detail > :is(.demo-section,.section,.project-record-l
 .iis-project-detail .demo-heading {display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap}
 .iis-project-detail .project-record-layout .v20-detail{padding:0;background:transparent;border:0;box-shadow:none}
 .iis-project-detail .project-record-layout .v20-detail-body{margin-top:20px}
-@media(max-width:600px){html body main.iis-project-detail > .project-hero h1{font-size:clamp(28px,7vw,44px)!important}}
+:root{--project-title-size:clamp(28px,4vw,62px)}

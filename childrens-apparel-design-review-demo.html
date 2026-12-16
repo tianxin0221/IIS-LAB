@@ -1,0 +1,1194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Children's Apparel Design Review | AI Pre-Production Screening Demo</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #eef3f7;
+  color: #17344c;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.44;
+  -webkit-font-smoothing: antialiased;
+}
+main {
+  max-width: 1440px;
+  margin: auto;
+  padding: 20px 36px 22px;
+}
+
+/* Header — unified with discount demo */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 2px solid #d8e5ee;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+h1 {
+  font-size: 28px;
+  margin: 0 0 4px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #17344c;
+}
+.subtitle {
+  color: #536c80;
+  font-size: 14.8px;
+  margin: 0;
+}
+.header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.badge {
+  padding: 6px 11px;
+  border-radius: 6px;
+  background: #e4f0f9;
+  color: #265d89;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.trace-hint {
+  font-size: 12px;
+  color: #5f7789;
+}
+
+/* Top two draft summary cards — compact, always visible */
+.summary-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.summary-card {
+  background: #fff;
+  border: 1px solid #d7e3ec;
+  border-radius: 10px;
+  padding: 11px 14px 12px;
+}
+.summary-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.summary-label {
+  font-size: 13px;
+  font-weight: 650;
+  color: #526d82;
+}
+.mode-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f0f6fb;
+  color: #265d89;
+  border: 1px solid #cfe0ee;
+}
+.mode-tag.pair {
+  background: #fcf4ea;
+  color: #9e4f16;
+  border-color: #ecd1b3;
+}
+.summary-issues {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.issue-chip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1px solid #e3ecf2;
+  background: #f8fbfd;
+  cursor: pointer;
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.issue-chip:hover {
+  border-color: #82accf;
+  background: #f2f8fd;
+}
+.issue-chip.is-active {
+  border-color: #225f99;
+  background: #e7f2fc;
+  box-shadow: 0 0 0 2px rgba(34, 95, 153, 0.16);
+}
+.issue-num {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #b93838;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-variant-numeric: tabular-nums;
+}
+.issue-num.amber {
+  background: #c46b26;
+}
+.issue-chip-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #17344c;
+  line-height: 1.25;
+}
+.issue-chip-title .x-mark {
+  color: #b93838;
+  margin-right: 3px;
+  font-weight: 700;
+}
+.issue-chip-desc {
+  font-size: 12px;
+  color: #526d82;
+  margin-top: 1.5px;
+  line-height: 1.28;
+}
+
+/* Main 3-column showcase: INPUT -> AGENT -> OUTPUT */
+.pipeline {
+  display: grid;
+  grid-template-columns: 0.94fr 144px 1.24fr;
+  gap: 12px;
+  align-items: stretch;
+  margin-bottom: 13px;
+}
+.col-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #526d82;
+  margin: 0 0 5px 2px;
+}
+.panel {
+  background: #fff;
+  border: 1px solid #d7e3ec;
+  border-radius: 10px;
+  padding: 13px 15px 14px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Left INPUT panel */
+.sender-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+.sender-id {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #e4f0f9;
+  color: #265d89;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.sender-name {
+  font-size: 14px;
+  font-weight: 650;
+  color: #17344c;
+}
+.sender-tag {
+  font-size: 11.5px;
+  color: #60798b;
+  background: #f1f6fa;
+  padding: 2.5px 8px;
+  border-radius: 999px;
+}
+.file-pill {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: #edf5fc;
+  border: 1px solid #cfe0ee;
+  margin-bottom: 11px;
+}
+.file-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid #c6d8e7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.file-name {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: #17344c;
+  line-height: 1.2;
+}
+.file-meta {
+  font-size: 12px;
+  color: #536c80;
+}
+
+.drafts-stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  flex: 1;
+  align-items: stretch;
+}
+.draft-box {
+  background: #f8fbfd;
+  border: 1px solid #dde7ef;
+  border-radius: 9px;
+  padding: 12px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.draft-shirt-wrap {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 2px;
+}
+.draft-shirt-wrap svg {
+  width: 100%;
+  max-width: 224px;
+  height: auto;
+  display: block;
+}
+.draft-caption {
+  text-align: center;
+  padding-top: 8px;
+  margin-top: 6px;
+  border-top: 1px dashed #d7e3ec;
+}
+.draft-caption strong {
+  display: block;
+  font-size: 13px;
+  color: #17344c;
+  font-weight: 650;
+}
+.draft-caption span {
+  display: block;
+  font-size: 11.6px;
+  color: #5a7386;
+  margin-top: 2px;
+}
+.callout-target {
+  cursor: pointer;
+}
+.callout-target:hover .callout-frame {
+  stroke-width: 2.6;
+}
+.callout-target.is-pulse .callout-frame {
+  stroke: #225f99;
+  stroke-width: 3;
+  stroke-dasharray: none;
+  fill: rgba(34, 95, 153, 0.08);
+}
+
+.refs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid #e6eef4;
+}
+.ref-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #36546d;
+  background: #f5f9fc;
+  border: 1px solid #d5e2ec;
+  border-radius: 6px;
+  padding: 3.5px 7px;
+  white-space: nowrap;
+}
+.ref-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: #225f99;
+  flex-shrink: 0;
+}
+
+/* Center AGENT connector */
+.agent-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px 2px 0;
+}
+.agent-icon-frame {
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1.5px solid #c4d7e6;
+  box-shadow: 0 5px 14px rgba(23, 52, 76, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+.agent-dots {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 7px;
+}
+.agent-dots span {
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: #225f99;
+  opacity: 0.45;
+}
+.agent-dots span:nth-child(2) { opacity: 0.95; }
+.agent-title {
+  font-size: 13.8px;
+  font-weight: 700;
+  color: #17344c;
+  margin-bottom: 2px;
+}
+.agent-sub {
+  font-size: 11.5px;
+  color: #536c80;
+  line-height: 1.3;
+  margin-bottom: 9px;
+}
+.agent-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 4.5px;
+  width: 100%;
+  margin-bottom: 10px;
+}
+.agent-step {
+  font-size: 11px;
+  font-weight: 600;
+  color: #265d89;
+  background: #e4f0f9;
+  border-radius: 5px;
+  padding: 4px 6px;
+  text-align: center;
+}
+.agent-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #225f99;
+}
+
+/* Right OUTPUT panel */
+.report-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e3ecf2;
+  margin-bottom: 9px;
+}
+.report-code {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #265d89;
+  text-transform: uppercase;
+}
+.report-sim {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  color: #526d82;
+  text-transform: uppercase;
+}
+.report-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.report-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: #17344c;
+  margin: 0 0 2px;
+  letter-spacing: -0.01em;
+}
+.report-meta {
+  font-size: 12.2px;
+  color: #60798b;
+  margin: 0;
+}
+.status-pill {
+  background: #e7f2fa;
+  border: 1px solid #cde0ef;
+  border-radius: 8px;
+  padding: 6px 11px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.status-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #265d89;
+}
+.status-value {
+  font-size: 13.8px;
+  font-weight: 700;
+  color: #b93838;
+  white-space: nowrap;
+}
+
+.section-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #17344c;
+  margin: 0 0 7px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.section-legend {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #5c7486;
+}
+
+/* 2x2 flagged detail cards inside Output */
+.findings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-bottom: 10px;
+}
+.finding-card {
+  border: 1px solid #d7e3ec;
+  border-radius: 8px;
+  padding: 8px 10px 9px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.finding-card:hover {
+  border-color: #7ca7cc;
+}
+.finding-card.is-active {
+  border-color: #225f99;
+  background: #f1f8fe;
+  box-shadow: 0 0 0 2px rgba(34, 95, 153, 0.16);
+}
+.finding-visual {
+  height: 76px;
+  background: #f8fbfd;
+  border: 1px solid #e1ebf2;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+  padding: 3px 5px;
+  overflow: hidden;
+}
+.finding-visual svg {
+  max-height: 70px;
+  width: 100%;
+  display: block;
+}
+.finding-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+.finding-head-left {
+  display: flex;
+  align-items: center;
+  gap: 5.5px;
+  min-width: 0;
+}
+.finding-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #17344c;
+  white-space: nowrap;
+}
+.check-kind {
+  font-size: 10.5px;
+  font-weight: 650;
+  padding: 1.5px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.check-kind.single {
+  background: #edf5fc;
+  color: #265d89;
+}
+.check-kind.pair {
+  background: #fcf1e5;
+  color: #9e4f16;
+}
+.finding-text {
+  font-size: 11.9px;
+  color: #466074;
+  line-height: 1.38;
+  margin: 0;
+}
+
+/* Reviewer action callout */
+.action-box {
+  background: #fcf7f0;
+  border: 1px solid #edd9be;
+  border-left: 4px solid #c46b26;
+  border-radius: 7px;
+  padding: 8px 12px;
+  margin-top: auto;
+}
+.action-title {
+  font-size: 12.6px;
+  font-weight: 700;
+  color: #8f4714;
+  margin: 0 0 2px;
+}
+.action-body {
+  font-size: 12.2px;
+  color: #3e4e5c;
+  line-height: 1.4;
+  margin: 0;
+}
+.report-foot {
+  font-size: 11px;
+  color: #6b8294;
+  margin-top: 6px;
+}
+
+/* Bottom 4-pillar capability strip — compact */
+.scope-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 7px;
+}
+.scope-head h2 {
+  font-size: 15.5px;
+  font-weight: 700;
+  margin: 0;
+  color: #17344c;
+}
+.scope-head span {
+  font-size: 12.5px;
+  color: #536c80;
+}
+.scope-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.scope-card {
+  background: #fff;
+  border: 1px solid #d7e3ec;
+  border-radius: 9px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.scope-card:hover {
+  border-color: #7ca7cc;
+}
+.scope-card.is-active {
+  border-color: #225f99;
+  background: #eff7fe;
+  box-shadow: 0 0 0 2px rgba(34, 95, 153, 0.14);
+}
+.scope-card-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 4px;
+}
+.scope-card h3 {
+  font-size: 13.5px;
+  font-weight: 700;
+  margin: 0;
+  color: #17344c;
+}
+.scope-card p {
+  font-size: 12px;
+  color: #526d82;
+  margin: 0;
+  line-height: 1.38;
+}
+
+.note {
+  font-size: 11.5px;
+  color: #62798b;
+  line-height: 1.4;
+}
+
+@media (max-width: 1180px) {
+  .pipeline {
+    grid-template-columns: 1fr;
+  }
+  .agent-col {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 6px 0;
+  }
+  .agent-steps {
+    flex-direction: row;
+    width: auto;
+    margin-bottom: 0;
+  }
+  .agent-arrow svg {
+    transform: rotate(90deg);
+  }
+}
+@media (max-width: 900px) {
+  main { padding: 16px; }
+  header, .report-head-row { flex-wrap: wrap; }
+  .header-right { align-items: flex-start; }
+  .summary-cards, .summary-issues, .drafts-stage, .findings-grid {
+    grid-template-columns: 1fr;
+  }
+  .scope-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+main#embedded:target{max-width:none;margin:0;padding:0}
+body:has(main#embedded:target){background:#edf7ff}
+</style>
+</head>
+<body>
+<main id="embedded">
+  <header>
+    <div>
+      <h1>Children's Apparel Design Review</h1>
+      <p class="subtitle">Review two drafts before production.</p>
+    </div>
+    <div class="header-right">
+      <span class="badge">Simulated example</span>
+      <span class="trace-hint">Select a check to highlight the evidence.</span>
+    </div>
+  </header>
+
+  <!-- Top Two Draft Summary Cards (always shown together) -->
+  <section class="summary-cards" aria-label="Draft summary">
+    <div class="summary-card">
+      <div class="summary-card-head">
+        <span class="summary-label">Draft 07-A · Boys' Graphic Tee</span>
+        <span class="mode-tag">Single-image checks</span>
+      </div>
+      <div class="summary-issues">
+        <div class="issue-chip" data-issue="1" tabindex="0" role="button">
+          <span class="issue-num">1</span>
+          <div>
+            <div class="issue-chip-title"><span class="x-mark">✗</span>Lay garment flat</div>
+            <div class="issue-chip-desc">Folded hem hides part of shirt</div>
+          </div>
+        </div>
+        <div class="issue-chip" data-issue="2" tabindex="0" role="button">
+          <span class="issue-num">2</span>
+          <div>
+            <div class="issue-chip-title"><span class="x-mark">✗</span>Replace the motif</div>
+            <div class="issue-chip-desc">Skull graphic unsuitable for kids</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-card-head">
+        <span class="summary-label">Draft 07-B · Kids' Striped Graphic Tee</span>
+        <span class="mode-tag pair">Reference-pair checks</span>
+      </div>
+      <div class="summary-issues">
+        <div class="issue-chip" data-issue="3" tabindex="0" role="button">
+          <span class="issue-num amber">3</span>
+          <div>
+            <div class="issue-chip-title"><span class="x-mark">✗</span>Differentiate style</div>
+            <div class="issue-chip-desc">Matches existing Catalog 04-C</div>
+          </div>
+        </div>
+        <div class="issue-chip" data-issue="4" tabindex="0" role="button">
+          <span class="issue-num">4</span>
+          <div>
+            <div class="issue-chip-title"><span class="x-mark">✗</span>Verify IP &amp; text rights</div>
+            <div class="issue-chip-desc">Split graphics &amp; slogan matched</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main 3-Column Pipeline -->
+  <section class="pipeline" aria-label="Input to output review pipeline">
+    <!-- INPUT -->
+    <div class="col-wrap">
+      <div class="eyebrow">Input</div>
+      <div class="panel">
+        <div class="sender-row">
+          <div class="sender-id">
+            <span class="avatar">D</span>
+            <span class="sender-name">Apparel designer</span>
+          </div>
+          <span class="sender-tag">Pre-production submission</span>
+        </div>
+
+        <div class="file-pill">
+          <span class="file-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+              <rect x="2" y="2" width="12" height="12" rx="2" stroke="#265d89" stroke-width="1.4"/>
+              <path d="M2.5 11.2L5.8 7.8L8.4 10.4L10.6 8.3L13.5 11.2" stroke="#265d89" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="5.5" cy="5.5" r="1.1" fill="#265d89"/>
+            </svg>
+          </span>
+          <div>
+            <div class="file-name">drafts-07-a-and-b.png</div>
+            <div class="file-meta">Two simulated children's apparel design drafts</div>
+          </div>
+        </div>
+
+        <div class="drafts-stage">
+          <!-- Draft 07-A: Single-image checks directly on garment -->
+          <div class="draft-box">
+            <div class="draft-shirt-wrap">
+              <svg viewBox="0 0 220 222" role="img" aria-label="Draft 07-A kids T-shirt with skull chest graphic and folded lower-right corner hiding hem detail">
+                <!-- Faint dashed ghost showing where unfolded bottom-right corner should lie -->
+                <path d="M162 138 L162 206 L108 206" fill="none" stroke="#c88d8d" stroke-width="1.6" stroke-dasharray="4 3"/>
+
+                <!-- Main sage-green T-shirt body with bottom-right corner folded away -->
+                <path d="M64 16 L94 16 C100 30 120 30 126 16 L156 16 L204 46 L186 94 L162 82 L162 138 L108 206 L58 206 L58 82 L34 94 L16 46 Z"
+                      fill="#e7efe4" stroke="#17344c" stroke-width="2.9" stroke-linejoin="round"/>
+                <path d="M91 16 C98 36 122 36 129 16" fill="none" stroke="#17344c" stroke-width="2.3"/>
+                <line x1="61" y1="197" x2="109" y2="197" stroke="#9db2a0" stroke-width="1.4" stroke-dasharray="4 3"/>
+
+                <!-- Partially occluded small hem detail peeking under the fold -->
+                <rect x="92" y="164" width="22" height="14" rx="2" fill="#89a190" opacity="0.65"/>
+                <line x1="96" y1="169" x2="108" y2="169" stroke="#fff" stroke-width="1.4"/>
+                <line x1="96" y1="173" x2="105" y2="173" stroke="#fff" stroke-width="1.4"/>
+
+                <!-- Soft shadow cast by folded flap onto shirt body -->
+                <polygon points="108,206 162,138 94,154" fill="#17344c" fill-opacity="0.11"/>
+
+                <!-- Exact reflected folded flap (darker underside fabric covering lower-right body) -->
+                <polygon points="108,206 162,138 97.3,151.1" fill="#cadbc5" stroke="#17344c" stroke-width="2.4" stroke-linejoin="round"/>
+                <!-- Subtle crease highlight -->
+                <line x1="110" y1="203" x2="160" y2="140" stroke="#f5faf3" stroke-width="1.4" opacity="0.8"/>
+
+                <!-- Issue 2: Skull graphic callout -->
+                <g class="callout-target" data-issue="2" tabindex="0">
+                  <rect class="callout-frame" x="74" y="50" width="72" height="72" rx="8" fill="#ffffff" fill-opacity="0.78" stroke="#b93838" stroke-width="2.1" stroke-dasharray="5 3.5"/>
+                  <g transform="translate(84,59) scale(1.24)">
+                    <path d="M21 3 C10.5 3 4 10 4 19 C4 24.5 7 28.8 10.5 31.2 L10.5 37.5 C10.5 39.2 11.8 40.5 13.5 40.5 L28.5 40.5 C30.2 40.5 31.5 39.2 31.5 37.5 L31.5 31.2 C35 28.8 38 24.5 38 19 C38 10 31.5 3 21 3 Z"
+                          fill="#ffffff" stroke="#17344c" stroke-width="2.1" stroke-linejoin="round"/>
+                    <ellipse cx="14.8" cy="19.5" rx="3.4" ry="4.2" fill="#17344c"/>
+                    <ellipse cx="27.2" cy="19.5" rx="3.4" ry="4.2" fill="#17344c"/>
+                    <path d="M21 24.8 L19.2 28.5 L22.8 28.5 Z" fill="#17344c"/>
+                    <line x1="16.5" y1="34.5" x2="16.5" y2="40" stroke="#17344c" stroke-width="1.8"/>
+                    <line x1="21" y1="34.5" x2="21" y2="40" stroke="#17344c" stroke-width="1.8"/>
+                    <line x1="25.5" y1="34.5" x2="25.5" y2="40" stroke="#17344c" stroke-width="1.8"/>
+                  </g>
+                  <circle cx="146" cy="50" r="12" fill="#b93838"/>
+                  <text x="146" y="54.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">2</text>
+                </g>
+
+                <!-- Issue 1: Folded & occluded corner callout -->
+                <g class="callout-target" data-issue="1" tabindex="0">
+                  <rect class="callout-frame" x="88" y="132" width="80" height="80" rx="8" fill="none" stroke="#b93838" stroke-width="2.1" stroke-dasharray="5 3.5"/>
+                  <circle cx="168" cy="132" r="12" fill="#b93838"/>
+                  <text x="168" y="136.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">1</text>
+                </g>
+              </svg>
+            </div>
+            <div class="draft-caption">
+              <strong>07-A · Boys' graphic tee</strong>
+              <span>Folded corner (1) · Skull motif (2)</span>
+            </div>
+          </div>
+
+          <!-- Draft 07-B: Clean submitted garment (matched pairs shown in Output) -->
+          <div class="draft-box">
+            <div class="draft-shirt-wrap">
+              <svg viewBox="0 0 220 222" role="img" aria-label="Draft 07-B striped children's T-shirt with distinctive twin stripe layout and composite chest graphic">
+                <!-- Clean ice-blue T-shirt -->
+                <path d="M64 16 L94 16 C100 30 120 30 126 16 L156 16 L204 46 L186 94 L162 82 L162 206 L58 206 L58 82 L34 94 L16 46 Z"
+                      fill="#e7eff8" stroke="#17344c" stroke-width="2.9" stroke-linejoin="round"/>
+                <!-- Collar trim + distinctive twin stripes -->
+                <path d="M91 16 C98 36 122 36 129 16" fill="none" stroke="#225f99" stroke-width="3.6"/>
+                <rect x="59.5" y="158" width="101" height="10" fill="#225f99" fill-opacity="0.86"/>
+                <rect x="59.5" y="174" width="101" height="6" fill="#7aa6cc"/>
+                <line x1="28" y1="84" x2="46" y2="52" stroke="#225f99" stroke-width="3.8"/>
+                <line x1="192" y1="84" x2="174" y2="52" stroke="#225f99" stroke-width="3.8"/>
+
+                <!-- Issue 4: Composite chest graphic (mascot + emblem + NIGHT CREW) -->
+                <g class="callout-target" data-issue="4" tabindex="0">
+                  <rect class="callout-frame" x="66" y="50" width="88" height="84" rx="8" fill="#ffffff" fill-opacity="0.92" stroke="#b93838" stroke-width="2.1" stroke-dasharray="5 3.5"/>
+                  <!-- Element 1: Cartoon mascot -->
+                  <g transform="translate(74,57) scale(1.2)">
+                    <path d="M8 14 L5 3 L13 9 C15 8.2 19 8.2 21 9 L29 3 L26 14 C28 16.5 28.5 21 26.5 24.5 C24 28.5 10 28.5 7.5 24.5 C5.5 21 6 16.5 8 14 Z"
+                          fill="#f8d86c" stroke="#17344c" stroke-width="1.6" stroke-linejoin="round"/>
+                    <circle cx="13" cy="18" r="1.7" fill="#17344c"/>
+                    <circle cx="21" cy="18" r="1.7" fill="#17344c"/>
+                    <circle cx="10.2" cy="21.5" r="1.8" fill="#e67c6e"/>
+                    <circle cx="23.8" cy="21.5" r="1.8" fill="#e67c6e"/>
+                    <path d="M15 21.8 Q17 23.6 19 21.8" fill="none" stroke="#17344c" stroke-width="1.3" stroke-linecap="round"/>
+                  </g>
+                  <!-- Element 2: Star crest emblem -->
+                  <g transform="translate(120,62) scale(1.2)">
+                    <circle cx="10" cy="11" r="9.2" fill="#e4f0f9" stroke="#225f99" stroke-width="1.4"/>
+                    <polygon points="10,4.2 11.7,8.8 16.3,9 12.6,11.8 13.9,16.2 10,13.6 6.1,16.2 7.4,11.8 3.7,9 8.3,8.8" fill="#225f99"/>
+                  </g>
+                  <!-- Element 3: Printed slogan text -->
+                  <rect x="72" y="103" width="76" height="23" rx="4" fill="#17344c"/>
+                  <text x="110" y="118" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff" letter-spacing="0.05em">NIGHT CREW</text>
+
+                  <circle cx="154" cy="50" r="12" fill="#b93838"/>
+                  <text x="154" y="54.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">4</text>
+                </g>
+
+                <!-- Issue 3: Style layout / twin-stripe callout -->
+                <g class="callout-target" data-issue="3" tabindex="0">
+                  <rect class="callout-frame" x="51" y="148" width="118" height="44" rx="7" fill="none" stroke="#c46b26" stroke-width="2.1" stroke-dasharray="5 3.5"/>
+                  <circle cx="169" cy="148" r="12" fill="#c46b26"/>
+                  <text x="169" y="152.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">3</text>
+                </g>
+              </svg>
+            </div>
+            <div class="draft-caption">
+              <strong>07-B · Striped graphic tee</strong>
+              <span>Stripe layout (3) · Composite print (4)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="refs-row" aria-label="Reference knowledge sources">
+          <span class="ref-chip"><span class="ref-dot"></span>Format &amp; brand rules.pdf</span>
+          <span class="ref-chip"><span class="ref-dot"></span>Archive style catalog</span>
+          <span class="ref-chip"><span class="ref-dot"></span>IP &amp; trademark registries</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTER AGENT -->
+    <div class="agent-col" aria-label="Apparel Review Agent">
+      <div class="agent-icon-frame" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 34 34" fill="none">
+          <rect x="5" y="5" width="24" height="24" rx="7" fill="#e4f0f9" stroke="#225f99" stroke-width="1.8"/>
+          <path d="M17 10.5L18.7 15.3L23.5 17L18.7 18.7L17 23.5L15.3 18.7L10.5 17L15.3 15.3L17 10.5Z" fill="#225f99"/>
+        </svg>
+      </div>
+      <div class="agent-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="agent-title">Apparel Review Agent</div>
+      <div class="agent-sub">Visual &amp; pair-matching pipeline</div>
+      <div class="agent-steps">
+        <span class="agent-step">1. Format rules</span>
+        <span class="agent-step">2. Motif policy</span>
+        <span class="agent-step">3. Catalog pair</span>
+        <span class="agent-step">4. Split → IP pairs</span>
+      </div>
+      <div class="agent-arrow" aria-hidden="true">
+        <svg width="32" height="16" viewBox="0 0 34 18" fill="none">
+          <line x1="2" y1="9" x2="29" y2="9" stroke="#225f99" stroke-width="2" stroke-linecap="round"/>
+          <path d="M23 3.5L29.5 9L23 14.5" stroke="#225f99" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- OUTPUT -->
+    <div class="col-wrap">
+      <div class="eyebrow">Output</div>
+      <div class="panel">
+        <div class="report-top">
+          <span class="report-code">Review Report / 02</span>
+          <span class="report-sim">Simulated Example</span>
+        </div>
+
+        <div class="report-head-row">
+          <div>
+            <h2 class="report-title">Apparel Design Review Report</h2>
+            <p class="report-meta">Drafts 07-A &amp; 07-B · Four findings</p>
+          </div>
+          <div class="status-pill">
+            <div class="status-kicker">Review Status</div>
+            <div class="status-value">✗ Return for revision</div>
+          </div>
+        </div>
+
+        <div class="section-label">
+          <span>▾ Flagged details and reasons</span>
+          <span class="section-legend">Top row: single-image · Bottom row: matched reference pairs</span>
+        </div>
+
+        <div class="findings-grid">
+          <!-- Finding 1: Format Check (Single-image folded & occluded crop) -->
+          <article class="finding-card" data-issue="1" tabindex="0">
+            <div class="finding-visual">
+              <svg viewBox="0 0 250 68" aria-label="Zoomed view of folded garment corner hiding hem detail">
+                <!-- Zoomed folded corner crop -->
+                <rect x="14" y="6" width="84" height="56" rx="6" fill="#ffffff" stroke="#d7e3ec" stroke-width="1.2"/>
+                <g transform="translate(22,8)">
+                  <!-- Ghost unfolded corner -->
+                  <path d="M62 12 L62 48 L22 48" fill="none" stroke="#c88d8d" stroke-width="1.3" stroke-dasharray="3 2.5"/>
+                  <!-- Shirt corner cropped -->
+                  <path d="M6 6 L62 6 L62 12 L22 48 L6 48 Z" fill="#e7efe4" stroke="#17344c" stroke-width="1.8" stroke-linejoin="round"/>
+                  <!-- Half-hidden detail tag -->
+                  <rect x="13" y="25" width="15" height="9" rx="1.5" fill="#89a190" opacity="0.72"/>
+                  <!-- Shadow & Folded flap -->
+                  <polygon points="22,48 62,12 16,20" fill="#17344c" fill-opacity="0.12"/>
+                  <polygon points="22,48 62,12 18.5,18.5" fill="#cadbc5" stroke="#17344c" stroke-width="1.7" stroke-linejoin="round"/>
+                </g>
+                <!-- Plain-English visual callout -->
+                <rect x="112" y="15" width="124" height="38" rx="6" fill="#fdf2f2" stroke="#f0c3c3"/>
+                <text x="174" y="31" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b93838">Folded &amp; occluded</text>
+                <text x="174" y="45" text-anchor="middle" font-size="9.5" fill="#6b5050">Full flat view required</text>
+              </svg>
+            </div>
+            <div class="finding-head">
+              <div class="finding-head-left">
+                <span class="issue-num">1</span>
+                <span class="finding-title">07-A · Format check</span>
+              </div>
+              <span class="check-kind single">Single image</span>
+            </div>
+            <p class="finding-text">The folded corner hides the hem. Resubmit a flat photo.</p>
+          </article>
+
+          <!-- Finding 2: Inappropriate Motif (Single-image skull crop) -->
+          <article class="finding-card" data-issue="2" tabindex="0">
+            <div class="finding-visual">
+              <svg viewBox="0 0 250 68" aria-label="Zoomed skull motif flagged for children's apparel">
+                <rect x="14" y="6" width="84" height="56" rx="6" fill="#ffffff" stroke="#d7e3ec" stroke-width="1.2"/>
+                <g transform="translate(34,11) scale(1.04)">
+                  <path d="M21 3 C10.5 3 4 10 4 19 C4 24.5 7 28.8 10.5 31.2 L10.5 37.5 C10.5 39.2 11.8 40.5 13.5 40.5 L28.5 40.5 C30.2 40.5 31.5 39.2 31.5 37.5 L31.5 31.2 C35 28.8 38 24.5 38 19 C38 10 31.5 3 21 3 Z"
+                        fill="#ffffff" stroke="#17344c" stroke-width="2.1" stroke-linejoin="round"/>
+                  <ellipse cx="14.8" cy="19.5" rx="3.2" ry="4" fill="#17344c"/>
+                  <ellipse cx="27.2" cy="19.5" rx="3.2" ry="4" fill="#17344c"/>
+                  <path d="M21 24.8 L19.2 28.5 L22.8 28.5 Z" fill="#17344c"/>
+                  <line x1="16.5" y1="34.5" x2="16.5" y2="40" stroke="#17344c" stroke-width="1.6"/>
+                  <line x1="21" y1="34.5" x2="21" y2="40" stroke="#17344c" stroke-width="1.6"/>
+                  <line x1="25.5" y1="34.5" x2="25.5" y2="40" stroke="#17344c" stroke-width="1.6"/>
+                </g>
+                <rect x="112" y="15" width="124" height="38" rx="6" fill="#fdf2f2" stroke="#f0c3c3"/>
+                <text x="174" y="31" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b93838">Off-policy motif</text>
+                <text x="174" y="45" text-anchor="middle" font-size="9.5" fill="#6b5050">Children's line rule</text>
+              </svg>
+            </div>
+            <div class="finding-head">
+              <div class="finding-head-left">
+                <span class="issue-num">2</span>
+                <span class="finding-title">07-A · Inappropriate motif</span>
+              </div>
+              <span class="check-kind single">Single image</span>
+            </div>
+            <p class="finding-text">The skull falls outside the age-group guidelines. Replace it.</p>
+          </article>
+
+          <!-- Finding 3: Near-Duplicate Style (Image Pair: Draft 07-B <-> Catalog 04-C) -->
+          <article class="finding-card" data-issue="3" tabindex="0">
+            <div class="finding-visual">
+              <svg viewBox="0 0 264 68" aria-label="Image pair comparing Draft 07-B with existing Catalog 04-C">
+                <!-- Left Pair Card: Query Draft 07-B -->
+                <rect x="8" y="6" width="98" height="56" rx="6" fill="#ffffff" stroke="#d7e3ec" stroke-width="1.2"/>
+                <g transform="translate(13,9) scale(0.36)">
+                  <path d="M36 6 L60 6 C64 16 78 16 82 6 L106 6 L132 24 L121 54 L107 47 L107 136 L35 136 L35 47 L21 54 L10 24 Z"
+                        fill="#e7eff8" stroke="#17344c" stroke-width="4.2" stroke-linejoin="round"/>
+                  <rect x="37" y="98" width="68" height="10" fill="#225f99"/>
+                  <rect x="37" y="113" width="68" height="6" fill="#7aa6cc"/>
+                </g>
+                <text x="68" y="29" font-size="10" font-weight="750" fill="#17344c">07-B</text>
+                <text x="68" y="42" font-size="9" fill="#60798b">Draft</text>
+
+                <!-- Pair Connector -->
+                <rect x="115" y="21" width="34" height="26" rx="6" fill="#fcf1e5" stroke="#e4c29c"/>
+                <text x="132" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="#a4521a">≈</text>
+
+                <!-- Right Pair Card: Matched Catalog 04-C -->
+                <rect x="158" y="6" width="98" height="56" rx="6" fill="#fffaf4" stroke="#e5c5a1" stroke-width="1.2"/>
+                <g transform="translate(163,9) scale(0.36)">
+                  <path d="M36 6 L60 6 C64 16 78 16 82 6 L106 6 L132 24 L121 54 L107 47 L107 136 L35 136 L35 47 L21 54 L10 24 Z"
+                        fill="#e7eff8" stroke="#17344c" stroke-width="4.2" stroke-linejoin="round"/>
+                  <rect x="37" y="98" width="68" height="10" fill="#225f99"/>
+                  <rect x="37" y="113" width="68" height="6" fill="#7aa6cc"/>
+                </g>
+                <text x="218" y="29" font-size="10" font-weight="750" fill="#a4521a">04-C</text>
+                <text x="218" y="42" font-size="9" fill="#7a5e44">Catalog</text>
+              </svg>
+            </div>
+            <div class="finding-head">
+              <div class="finding-head-left">
+                <span class="issue-num amber">3</span>
+                <span class="finding-title">07-B · Near-duplicate style</span>
+              </div>
+              <span class="check-kind pair">Image pair</span>
+            </div>
+            <p class="finding-text">The collar and twin stripes resemble Catalog 04-C. Revise the design.</p>
+          </article>
+
+          <!-- Finding 4: Infringement (Element Decomposition -> Reference Match Pairs) -->
+          <article class="finding-card" data-issue="4" tabindex="0">
+            <div class="finding-visual">
+              <svg viewBox="0 0 266 68" aria-label="Composite print split into visual and text elements, each matched as a reference pair">
+                <!-- Left: Composite chest artwork -->
+                <rect x="4" y="13" width="38" height="42" rx="5" fill="#fff" stroke="#b93838" stroke-width="1.3" stroke-dasharray="3 2"/>
+                <circle cx="16" cy="25" r="5.5" fill="#f8d86c" stroke="#17344c" stroke-width="1.1"/>
+                <circle cx="31" cy="25" r="4.3" fill="#e4f0f9" stroke="#225f99" stroke-width="1.1"/>
+                <rect x="9" y="36" width="28" height="8.5" rx="2" fill="#17344c"/>
+                <text x="23" y="64" text-anchor="middle" font-size="7.8" font-weight="650" fill="#526d82">Composite</text>
+
+                <!-- Split branches -->
+                <path d="M44 34 L53 34 M53 19 L53 49 M53 19 L62 19 M53 49 L62 49" fill="none" stroke="#225f99" stroke-width="1.4" stroke-linecap="round"/>
+                <polygon points="62,16.5 67,19 62,21.5" fill="#225f99"/>
+                <polygon points="62,46.5 67,49 62,51.5" fill="#225f99"/>
+
+                <!-- Top Row Pair: Split Visual/IP Elements <-> Matched IP Reference -->
+                <rect x="70" y="5" width="74" height="27" rx="5" fill="#ffffff" stroke="#d5e2ec" stroke-width="1.1"/>
+                <g transform="translate(76,7) scale(0.62)">
+                  <path d="M8 14 L5 3 L13 9 C15 8.2 19 8.2 21 9 L29 3 L26 14 C28 16.5 28.5 21 26.5 24.5 C24 28.5 10 28.5 7.5 24.5 C5.5 21 6 16.5 8 14 Z"
+                        fill="#f8d86c" stroke="#17344c" stroke-width="1.9" stroke-linejoin="round"/>
+                  <circle cx="13" cy="18" r="1.9" fill="#17344c"/>
+                  <circle cx="21" cy="18" r="1.9" fill="#17344c"/>
+                </g>
+                <g transform="translate(101,10) scale(0.75)">
+                  <circle cx="10" cy="10" r="8.5" fill="#e4f0f9" stroke="#225f99" stroke-width="1.5"/>
+                  <polygon points="10,4.2 11.6,8.2 15.8,8.4 12.4,11 13.6,15 10,12.6 6.4,15 7.6,11 4.2,8.4 8.4,8.2" fill="#225f99"/>
+                </g>
+                <text x="129" y="21.5" text-anchor="middle" font-size="8" font-weight="700" fill="#265d89">IP</text>
+
+                <text x="154" y="22.5" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b93838">↔</text>
+
+                <rect x="164" y="5" width="97" height="27" rx="5" fill="#fdf2f2" stroke="#f0c3c3" stroke-width="1.1"/>
+                <g transform="translate(170,7) scale(0.62)">
+                  <path d="M8 14 L5 3 L13 9 C15 8.2 19 8.2 21 9 L29 3 L26 14 C28 16.5 28.5 21 26.5 24.5 C24 28.5 10 28.5 7.5 24.5 C5.5 21 6 16.5 8 14 Z"
+                        fill="#f8d86c" stroke="#17344c" stroke-width="1.9" stroke-linejoin="round"/>
+                  <circle cx="13" cy="18" r="1.9" fill="#17344c"/>
+                  <circle cx="21" cy="18" r="1.9" fill="#17344c"/>
+                </g>
+                <text x="225" y="17.5" text-anchor="middle" font-size="8.2" font-weight="750" fill="#b93838">IP Ref #108</text>
+                <text x="225" y="27.5" text-anchor="middle" font-size="7.5" fill="#6b5050">Protected motif</text>
+
+                <!-- Bottom Row Pair: Split Text <-> Matched Trademark/Font Record -->
+                <rect x="70" y="36" width="74" height="27" rx="5" fill="#ffffff" stroke="#d5e2ec" stroke-width="1.1"/>
+                <rect x="76" y="42" width="62" height="15" rx="3" fill="#17344c"/>
+                <text x="107" y="52.2" text-anchor="middle" font-size="7.2" font-weight="800" fill="#fff" letter-spacing="0.03em">NIGHT CREW</text>
+
+                <text x="154" y="53.5" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b93838">↔</text>
+
+                <rect x="164" y="36" width="97" height="27" rx="5" fill="#fdf2f2" stroke="#f0c3c3" stroke-width="1.1"/>
+                <text x="212.5" y="48.2" text-anchor="middle" font-size="8.2" font-weight="750" fill="#b93838">TM / Font Hit</text>
+                <text x="212.5" y="58.2" text-anchor="middle" font-size="7.5" fill="#6b5050">Verify usage rights</text>
+              </svg>
+            </div>
+            <div class="finding-head">
+              <div class="finding-head-left">
+                <span class="issue-num">4</span>
+                <span class="finding-title">07-B · IP &amp; text infringement</span>
+              </div>
+              <span class="check-kind pair">Split → Pairs</span>
+            </div>
+            <p class="finding-text">Check clearance for the mascot and emblem, and review the slogan and font separately.</p>
+          </article>
+        </div>
+
+        <div class="action-box">
+          <div class="action-title">Reviewer action</div>
+          <p class="action-body"><strong>07-A:</strong> Resubmit a flat photo and replace the skull. <strong>07-B:</strong> Revise the striped design and verify rights for the graphics and slogan.</p>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <div class="note">All designs, references and findings are simulated.</div>
+</main>
+
+<script>
+(function () {
+  const issueEls = document.querySelectorAll('[data-issue]');
+  let activeIssue = null;
+
+  function applyHighlight() {
+    issueEls.forEach(el => {
+      const hit = activeIssue && el.dataset.issue === activeIssue;
+      el.classList.toggle('is-active', Boolean(hit));
+      el.classList.toggle('is-pulse', Boolean(hit));
+    });
+  }
+
+  issueEls.forEach(el => {
+    const toggle = () => {
+      const id = el.dataset.issue;
+      activeIssue = activeIssue === id ? null : id;
+      applyHighlight();
+    };
+    el.addEventListener('click', toggle);
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle();
+      }
+    });
+  });
+})();
+
+if (window.parent !== window) {
+  const demo = document.querySelector('main');
+  const updateHeight = () => window.parent.postMessage({
+    type: 'apparel-review-demo-height',
+    height: Math.ceil(demo.getBoundingClientRect().height)
+  }, '*');
+  new ResizeObserver(updateHeight).observe(demo);
+  updateHeight();
+}
+</script>
+</body>
+</html>

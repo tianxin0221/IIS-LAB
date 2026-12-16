@@ -583,69 +583,428 @@ html body main .tsbc-section .factory-metrics p{flex:1 1 300px;margin:0!importan
 .factory-topics img{display:block;width:100%;height:clamp(185px,27vw,340px);object-fit:contain;border-radius:6px}
 .factory-topics figcaption{font-size:13px;margin-top:8px}
 @media(max-width:700px){.factory-topics .topic-options,.factory-topics .topic-panels article{grid-template-columns:minmax(0,1fr)}.factory-topics figure{justify-self:start}}
-</style><style id="ifactory-topic-progress-fit">#ifactory-workstreams .factory-topics article h3{font-size:clamp(24px,2.35vw,34px)!important}#ifactory-workstreams .factory-topics article p{font-size:clamp(17px,1.5vw,22px)!important;line-height:1.6}.ifactory-schedule{margin-bottom:22px}.ifactory-timeline li{position:relative}.ifactory-timeline li::before{content:"";position:absolute;left:-35px;top:6px;width:12px;height:12px;border:2px solid #367da9;border-radius:50%;background:#e2f2fc;box-sizing:border-box}</style></head><body>
-<header class="site-header"><div class="site-header-inner"><a class="site-header-brand" href="index.html"><img alt="IIS Lab logo" src="iis-lab-logo.svg"/> </a><button aria-expanded="false" aria-label="Toggle navigation" class="site-header-toggle" id="menu">☰</button><nav aria-label="Main navigation" class="site-header-links" id="navlinks"><a href="index.html">Home</a><a class="active" aria-current="page" href="iislab_projects.html">Research</a><a href="iislab_people.html">People</a><a href="iislab_publications.html">Publications</a><a href="iislab_life.html">Lab Life</a><a href="iislab_contact.html">Join Us</a></nav></div></header>
-<main class="iis-project-detail">
-<section class="project-hero"><div class="container site-content-width"><div class="eyebrow">IIS LAB / PROJECT SHOWCASE</div><h1>iFactory</h1><p class="summary">Cyber-Physical Factory that Mass Customizes Products</p><a class="ifactory-repository" href="https://github.com/polyuiislab/iFactory-codes" target="_blank" rel="noopener noreferrer">View iFactory code on GitHub <span aria-hidden="true">↗</span></a></div></section>
-<section class="demo-section" id="demo" aria-labelledby="ifactory-demo-title">
-<div class="container site-content-width">
-<div class="numbered-section-label eyebrow">01 / PROJECT DEMO</div><div class="demo-heading"><h2 id="ifactory-demo-title">See the system in action</h2><span>iFactory demonstration</span></div><figure class="project-demo-video">
-<video controls playsinline preload="metadata" aria-labelledby="ifactory-demo-title">
-<source src="ifactory.mp4" type="video/mp4">
-Your browser does not support embedded video. <a href="ifactory.mp4">Open the demonstration video</a>.
-</video></figure>
-</div>
-</section>
-<section class="section tsbc-section" id="interactive-demos" aria-labelledby="ifos-title"><div class="container site-content-width"><div class="numbered-section-label eyebrow">02 / INTERACTIVE DEMONSTRATIONS</div><h2 id="ifos-title">Interactive iFOS simulations</h2><div class="ifos-interactive">
-<details><summary>Out-of-Order Execution (OoOE)</summary><iframe src="ifos-demos/oooe-demo.html" title="Out-of-Order Execution simulation" loading="lazy" sandbox="allow-scripts"></iframe><a href="ifos-demos/oooe-demo.html" target="_blank" rel="noopener">Open simulation in a new tab &#8599;</a></details>
-<details><summary>Work Stealing</summary><iframe src="ifos-demos/work-stealing-demo.html" title="Work Stealing simulation" loading="lazy" sandbox="allow-scripts"></iframe><a href="ifos-demos/work-stealing-demo.html" target="_blank" rel="noopener">Open simulation in a new tab &#8599;</a></details></div></div></section>
+</style><style id="ifactory-topic-progress-fit">#ifactory-workstreams .factory-topics article h3{font-size:clamp(24px,2.35vw,34px)!important}#ifactory-workstreams .factory-topics article p{font-size:clamp(17px,1.5vw,22px)!important;line-height:1.6}.ifactory-progress-frame{background-color:#E2F2FC;border-radius:16px;padding:clamp(18px,2.4vw,34px);margin:18px 0 24px}.ifactory-progress-frame .ifactory-timeline{margin:0;border-left:none;padding-left:30px}.ifactory-timeline li:not(:last-child)::after{content:"";position:absolute;left:-30px;top:12px;bottom:-12px;width:2px;background:var(--teal)}.ifactory-timeline li{position:relative}.ifactory-timeline li::before{content:"";z-index:1;position:absolute;left:-35px;top:6px;width:12px;height:12px;border:2px solid #367da9;border-radius:50%;background:#e2f2fc;box-sizing:border-box}</style><style>
+.factory-block{padding:clamp(30px,4vw,60px) 0;font:16px/1.55 Arial,sans-serif}
+.factory-block h2{font:400 clamp(28px,3vw,46px)/1.15 Georgia,serif;text-align:left;margin:0 0 28px}
+.factory-block h3{font:650 clamp(18px,1.55vw,23px)/1.3 Arial,sans-serif;margin:0 0 8px}
+.factory-block p{margin:0 0 12px;line-height:1.6}
+.factory-block a,.factory-evidence summary{color:#066970;font-size:14px;font-weight:600;cursor:pointer}
+.factory-pair{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:clamp(24px,4vw,68px)}
+.factory-parts{display:grid;gap:18px}
+.factory-parts article+article{border-top:1px solid #b5d4e1;padding-top:18px}
+.factory-block figure{margin:0;text-align:center;font-size:14px}
+.factory-block img,.factory-block video{display:block;width:100%;height:auto;border-radius:12px;margin:0 auto 10px}
+.factory-block figure img{max-width:540px}
 
-<section class="section tsbc-section" id="ifactory-workstreams">
-<div class="container site-content-width">
-<div class="numbered-section-label eyebrow">03 / ARCHITECTURE, OPERATIONS &amp; APPLICATIONS</div>
-<h2>How iFactory works</h2>
-<div class="ifactory-summary-card factory-topics">
-<input type="radio" name="ifactory-topic" id="factory-architecture" checked>
-<input type="radio" name="ifactory-topic" id="factory-os">
-<input type="radio" name="ifactory-topic" id="factory-customization">
-<div class="topic-options">
-<label for="factory-architecture">Factory architecture</label>
-<label for="factory-os">Factory operating system</label>
-<label for="factory-customization">Mass customization</label>
+
+
+
+
+
+.factory-os video{max-width:510px;max-height:315px;background:#102b43}
+:is(#factory-language,#factory-logistics) .factory-intro{max-width:none}
+.factory-block .factory-intro{max-width:80ch;text-align:left;margin:0 0 26px}
+
+.mechanism-content a{display:inline-block;margin-right:18px}
+.factory-evidence{margin-top:28px;border-top:1px solid #afd0dd;padding-top:16px}
+.factory-evidence p{margin:16px 0}
+.factory-evidence img{max-width:860px}
+
+@media(max-width:760px){.factory-pair,.factory-os .factory-pair{grid-template-columns:1fr}}
+</style><style>
+#factory-logistics figure{width:100%;max-width:480px;justify-self:center}
+#factory-logistics .logistics-field{grid-template-columns:1fr 1.15fr;border-top:1px solid #b5d4e1;margin-top:32px;padding-top:32px}
+#factory-logistics .logistics-field img{aspect-ratio:3/2;object-fit:contain}
+#factory-logistics .haeco-notes{background:#fff;border:1px solid #d7e3ec;border-radius:12px;padding:clamp(16px,1.6vw,24px)}
+@media(min-width:801px){#factory-logistics .technology-body .logistics-field{grid-template-columns:min(42%,540px) minmax(0,1fr);gap:16px}#factory-logistics .logistics-field > figure.cpu-gallery{max-width:none}}
+#factory-logistics figcaption{color:#39586b}
+@media(max-width:760px){
+  #factory-logistics .logistics-field{grid-template-columns:1fr}
+  #factory-logistics .logistics-field figure{order:2}
+}</style><style>
+
+.language-status{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px 0}
+
+
+
+
+.language-status{margin:26px 0 0;gap:10px 36px;color:#164c59}
+.language-status p{margin:0}</style><style>
+.factory-index{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.factory-index button{cursor:pointer;border:0;min-height:66px;padding:14px 10px;background:#e2f2fc;border-bottom:2px solid #a4bdcd;text-align:center;text-decoration:none;color:#10465a;font:600 15px/1.4 Arial,sans-serif}
+.factory-index button:hover{background:#d9edf9}
+.factory-index button[aria-selected="true"]{background:#cce6f8;border-color:#087c88;color:#087c88}
+.factory-block[hidden]{display:none}
+.factory-index button:focus-visible{outline:2px solid #087c88;outline-offset:2px}
+.factory-block{scroll-margin-top:80px}
+
+
+.factory-block .cpu-mechanisms{margin:32px 0 20px;padding-top:22px;border-top:1px solid #b5d4e1}
+@media(min-width:761px){
+  .factory-pair > .language-example,#factory-logistics .factory-pair > figure,.factory-os video{justify-self:end;margin-inline:0;width:100%}
+
+  
+  #factory-logistics .logistics-field > figure{justify-self:start}
+}
+
+
+@media(max-width:800px){.factory-index{grid-template-columns:1fr}.factory-index button{min-height:48px}}
+@media(max-width:480px){.factory-index{grid-template-columns:1fr}.factory-index button{text-align:left;min-height:48px}}
+</style><style>
+
+:is(#interactive-demos,#factory-logistics) .cpu-mechanisms:has(+ .factory-pair){margin-bottom:12px}
+:is(#factory-language,#interactive-demos,#factory-logistics) .factory-pair:not(.logistics-field){column-gap:16px;align-items:start}
+@media(min-width:761px){
+  :is(#factory-language,#interactive-demos,#factory-logistics) .factory-pair:not(.logistics-field){grid-template-columns:minmax(0,1fr) min(42%,540px)}
+  :is(#factory-language,#interactive-demos,#factory-logistics) .factory-pair:not(.logistics-field):has(.cpu-gallery,.pickup-demo) .factory-parts > article{padding-block:16px 12px}
+}
+:is(#factory-language,#interactive-demos,#factory-logistics) .factory-pair:not(.logistics-field) > figure{width:100%;max-width:540px;justify-self:end}
+:is(#factory-language,#interactive-demos,#factory-logistics) .factory-pair:not(.logistics-field) figure img{max-width:100%}
+#interactive-demos .factory-evidence img{margin-top:16px}
+#interactive-demos .factory-evidence ol{margin:12px 0 0;padding-left:1.5em;line-height:1.6;list-style:decimal}
+#interactive-demos .factory-evidence li+li{margin-top:8px}</style><style>
+.factory-block[role="tabpanel"]{padding-top:18px}
+.technology-body{background:#edf7ff;padding:clamp(12px,2.4vw,32px);border-radius:12px}
+.technology-body :is(.factory-parts>article,.factory-pair>figure,.language-example,.factory-evidence,.language-status){
+  background:white;border:1px solid #d7e3ec;border-radius:10px;padding:clamp(14px,1.6vw,24px);min-width:0;
+}
+.technology-body .factory-pair{gap:clamp(16px,2vw,28px)}
+.technology-body .factory-parts{gap:14px}
+.technology-body .factory-evidence{margin-top:16px}
+.technology-body .factory-parts article p:last-child{margin-bottom:0}
+#factory-logistics .technology-body .logistics-field{border-top:0;padding-top:0;margin-top:0}
+
+</style><style>.cpu-philosophy{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:clamp(20px,3vw,48px)}
+.cpu-logic,.cpu-benefits{background:white;border:1px solid #c8dce8;border-radius:12px;padding:20px;min-width:0}
+.cpu-benefits>strong,.cpu-logic>strong{display:block;margin:0 0 8px}
+.cpu-benefits>strong,.cpu-logic>strong,:is(#factory-language,#interactive-demos,#factory-logistics) .factory-parts > article > h3{color:#076672;font-size:clamp(20px,1.55vw,23px)}
+.technology-body h3,.technology-body .cpu-benefits>strong,.technology-body .cpu-logic>strong{font-size:clamp(20px,1.55vw,23px);line-height:1.3}
+.technology-body h3.cpu-mechanisms{font-size:clamp(22px,1.8vw,27px)}
+.cpu-logic p{margin:8px 0 0;line-height:1.6}
+.benefit-titles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
+.benefit-titles button{border:0;border-radius:7px;background:#f1f6fa;color:#395269;font:600 14px/1.35 Arial,sans-serif;padding:10px 6px;cursor:pointer;overflow-wrap:anywhere}
+.benefit-titles button:hover{background:#eaf5fc}
+.benefit-titles button[aria-pressed=true]{border-radius:7px 7px 0 0;color:#155779;background:#e2f2fc}
+.benefit-titles button:focus-visible{outline:2px solid #087c88;outline-offset:-3px}
+#benefit-description p,.mechanism-content>div{background:#e2f2fc;border-radius:0 0 8px 8px;padding:16px;margin:0;line-height:1.6;color:#102b43}
+@media(max-width:1050px){.benefit-titles{grid-template-columns:1fr;margin-bottom:8px}.benefit-titles button{text-align:left;padding:10px 14px}.benefit-titles button[aria-pressed=true],#benefit-description p,.mechanism-content>div{border-radius:7px}}
+@media(max-width:800px){.cpu-philosophy{grid-template-columns:1fr}}
+</style><style>.cpu-progress article{padding:clamp(14px,1.6vw,24px);border:1px solid #d7e3ec;background:white;border-radius:10px}.cpu-progress article p:last-child{margin:0}</style><style>
+.pickup-demo video,.cpu-gallery .cpu-diagram :is(img,video),#interactive-demos .cpu-progress figure img{width:100%;aspect-ratio:4/3;object-fit:contain}
+.cpu-gallery figcaption{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:10px;min-height:64px}
+.cpu-gallery button{background:#e2f2fc;color:#086e78;border:1px solid #a8c9e2;border-radius:50%;height:40px;font-size:22px;cursor:pointer}
+.cpu-gallery button:hover,.cpu-gallery button:focus-visible{background:#086e78;color:white}
+</style><style>
+.research-route .route-heading{color:#076672;margin-bottom:20px;font-size:17px}
+.research-route ol{list-style:none;margin:0;padding:0}
+.research-route li{position:relative;margin:0;padding:0 0 22px 48px;color:#40576a;font-size:15px;line-height:1.5}
+.research-route li:last-child{padding-bottom:0}
+.research-route li:not(:last-child)::before{content:"";position:absolute;left:15px;top:16px;bottom:-16px;border-left:3px dashed #9bb4c7}
+.research-route li.reached:first-child::before{border-left:3px solid #087c88}
+.research-route .route-point{position:absolute;left:0;top:0;box-sizing:border-box;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;border:2px solid #8caabd;background:white;color:#375772;font-weight:700}
+.research-route .reached .route-point{background:#087c88;color:white;border-color:#087c88;font-size:18px}
+.research-route .milestone .route-point{box-shadow:0 0 0 5px #cbece9}
+.research-route li strong{display:block;color:#132f48;font-size:16px;margin-bottom:3px}
+.research-route .route-next{display:block;color:#076672;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+@media(min-width:801px){
+  :is(#factory-language,#interactive-demos,#factory-logistics) .factory-pair:not(.logistics-field) > figure{align-self:stretch;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;row-gap:8px}
+  :is(#factory-language,#interactive-demos,#factory-logistics) .cpu-diagram:not([hidden]),#interactive-demos .cpu-progress figure > a{position:relative;min-height:0;display:block}
+  :is(#factory-language,#interactive-demos,#factory-logistics) .factory-pair:not(.logistics-field) > figure :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+}
+@media(max-width:800px){:is(#factory-language,#interactive-demos,#factory-logistics) .factory-pair:not(.logistics-field){grid-template-columns:1fr}}</style><style>.mechanism-switch .benefit-titles{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.mechanism-switch .benefit-titles button{text-align:center;font-size:clamp(20px,1.55vw,23px);line-height:1.3}
+@media(max-width:600px){.mechanism-switch .benefit-titles button{font-size:18px;padding-inline:6px}}
+.mechanism-switch .benefit-titles button[aria-pressed=true]{border-radius:7px 7px 0 0;background:#e2f2fc}
+.mechanism-switch .mechanism-content{background:#e2f2fc;border-radius:0 0 8px 8px}</style><style>.factory-os .os-screen{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(350px,1fr);margin-top:22px;border:1px solid #a8c9e2;border-radius:16px;overflow:hidden;background:#102b43}
+.factory-os .os-screen video{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;display:block;border-radius:0;margin:0}
+.factory-os .os-overview{padding:clamp(20px,2vw,32px);align-content:center}
+.factory-os .os-guide{font:600 14px/1.5 "Segoe UI",Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#046956}
+.factory-os .os-overview h3{font:550 clamp(21px,2vw,29px)/1.35 Georgia,serif;margin:8px 0 12px}
+.factory-os .os-overview ol{list-style:none;padding:0;margin:0}
+.factory-os .os-overview li{display:flex;gap:12px;align-items:baseline;border-top:1px solid #a8c9e2;padding:8px 0;font-size:14px;line-height:1.55}
+.factory-os .os-overview b{font:600 14px "Segoe UI",Arial,sans-serif;color:#245d85}
+@media(max-width:900px){.factory-os .os-screen{grid-template-columns:1fr}.factory-os .os-screen video{height:auto}}</style></head><body>
+<header class="site-header"><div class="site-header-inner"><a class="site-header-brand" href="index.html"><img alt="IIS Lab logo" src="iis-lab-logo.svg"/> </a><button aria-expanded="false" aria-label="Toggle navigation" class="site-header-toggle" id="menu">☰</button><nav aria-label="Main navigation" class="site-header-links" id="navlinks"><a href="index.html">Home</a><a class="active" aria-current="page" href="iislab_projects.html">Research</a><a href="iislab_publications.html">Publications</a><a href="iislab_people.html">People</a><a href="iislab_life.html">Lab Life</a></nav></div></header>
+<main class="iis-project-detail">
+<section class="project-hero"><div class="container site-content-width"><div class="eyebrow">IIS LAB / PROJECT SHOWCASE</div><h1>iFactory</h1><p class="summary">A cyber-physical factory for mass customization</p><a class="ifactory-repository" href="https://github.com/polyuiislab/iFactory-codes" target="_blank" rel="noopener noreferrer">View iFactory code on GitHub <span aria-hidden="true">↗</span></a></div></section>
+<section class="factory-block factory-os" id="demo" aria-labelledby="factory-os">
+  <div class="container site-content-width">
+    <div class="numbered-section-label eyebrow">01 / iFactory Operating System</div>
+    <h2 id="factory-os">How iFactory OS coordinates production</h2>
+    <div class="os-screen">
+      <video controls playsinline preload="metadata" aria-label="iFactory OS demonstration"><source src="ifactory.mp4" type="video/mp4"><a href="ifactory.mp4">Open the OS demonstration</a></video>
+      <aside class="os-overview" style="background-color:#E2F2FC!important">
+        <div class="os-guide">Viewing guide</div>
+        <h3>How iFOS works</h3>
+        <ol>
+          <li><b>01</b>The intelligent factory operating system (iFOS) connects machines and workstations to their digital twins through edge gateways.</li>
+           <li><b>02</b>Each digital twin manages a queue of tasks. If one task is blocked, it can start another ready task once all prerequisites are met.</li>
+           <li><b>03</b>iFOS tracks where and when operations take place so workstations can coordinate as conditions change.</li>
+
+        </ol>
+      </aside>
+    </div>
+  </div>
+</section>
+<div class="container site-content-width"><h2 class="numbered-section-label eyebrow" id="core-heading">02 / Core Technologies</h2></div>
+<div class="factory-index site-content-width" id="ifactory-workstreams" role="tablist" aria-labelledby="core-heading">
+  <button type="button" role="tab" id="language-tab" aria-controls="factory-language" aria-selected="true">01 · Instruction Set &amp; Language</button>
+  <button type="button" role="tab" id="cpu-tab" aria-controls="interactive-demos" aria-selected="false" tabindex="-1">02 · iFactory CPU</button>
+  <button type="button" role="tab" id="logistics-tab" aria-controls="factory-logistics" aria-selected="false" tabindex="-1">03 · Storage &amp; Logistics</button>
 </div>
-<div class="topic-panels">
-<article><div><h3>Factory architecture</h3><p>IoT-enabled digital twins connect factory resources to executable instructions. By linking physical equipment to its digital representation, the architecture gives the operating system a way to track resources and coordinate production tasks.</p></div><figure><a href="ifactory-digitization-architecture.png"><img src="ifactory-digitization-architecture.png" alt="IoT-enabled factory digitization architecture" loading="lazy"></a></figure></article>
-<article><div><h3>Factory operating system</h3><p>iFOS coordinates planning, scheduling and execution. Tasks can run out of order when the resources they need are available and their dependencies are met. The illustrated assembly workflow shows how this principle applies at a workstation.</p></div><figure><a href="ifactory-oooe-workflow.png"><img src="ifactory-oooe-workflow.png" alt="Out-of-order execution workflow for an assembly station" loading="lazy"></a></figure></article>
-<article><div><h3>Mass customization</h3><p>Distributed 3D printing and textile assembly illustrate how iFactory coordinates equipment and operators in high-variety production. The assembly workstation prototype shows how smart racks and an operator interface can support different jobs at the same station.</p></div><figure><a href="ifactory-assembly-workstation.png"><img src="ifactory-assembly-workstation.png" alt="Prototype assembly workstation with smart racks and an operator interface" loading="lazy"></a></figure></article>
-</div></div></div></section>
-<section class="section tsbc-section"><div class="container site-content-width"><div class="numbered-section-label eyebrow">04 / PROJECT PROGRESS</div><h2>Completed objectives and further development</h2><p class="ifactory-schedule">The grant began in June 2023 with a planned duration of 36 months. The work-package schedule is from the project proposal.</p><ol class="tsbc-stages ifactory-timeline"><li><span><time datetime="2023-06">June 2023</time></span><h3>Project kickoff</h3></li><li><span>WP1 · Planned through month 36</span><h3>Factory digitization architecture</h3><p>Unified digital twin representation and CPU-inspired factory coordination.</p></li><li><span>WP2 · Planned through month 36</span><h3>Intelligent Factory Operating System</h3><p>Operating-system abstractions and prototypes for planning, scheduling and execution control.</p></li><li><span>WP3 · Planned through month 32</span><h3>Mass-customization configurations</h3><p>Implementations in additive manufacturing and human–machine collaborative assembly.</p></li><li><span><time datetime="2026-05">May 2026</time> · Scheduled grant end</span><h3>End of the planned 36-month grant period</h3></li><li><span>Follow-on research · No date announced</span><h3>AI-enabled and distributed manufacturing</h3><p>The report proposes extending iFactory with industrial foundation models, language-model decision support, multi-agent coordination and further industrial validation.</p></li></ol><a href="iislab_projects.html#r54-cps">View Cyber-Physical Systems projects ↗</a></div></section>
-</main><footer><div class="container site-content-width">© 2026 IIS Lab · The Hong Kong Polytechnic University</div></footer><script id="ifactory-work-package-tabs">
-(() => {
- const root = document.getElementById('ifactory-workstreams');
- const tabs = [...root.querySelectorAll('[role="tab"]')];
- function select(index, focus) {
-  tabs.forEach((tab,i) => {
-   const active = i === index;
-   tab.setAttribute('aria-selected', String(active));
-   tab.tabIndex = active ? 0 : -1;
-   document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+<section class="factory-block" id="factory-language" role="tabpanel" aria-labelledby="language-tab">
+  <div class="container site-content-width"><div class="technology-body">
+    <h2 id="language-heading">From a custom order to machine instructions</h2>
+    <p class="factory-intro">Two customers can order different components, tests and assembly steps. iFactory Language expresses those requirements in a common program. The instruction set connects each operation to the equipment that can perform it.</p>
+    <div class="factory-pair">
+      <div class="factory-parts">
+        <article>
+          <h3>Represent a custom order</h3>
+          <p>iFactory Language (FaLang) captures the product requirements, required capabilities and dependencies between operations in one program. For a custom PC, the program can specify component assembly, testing and rework if a test fails.</p>
+        </article>
+        <article>
+          <h3>Compile for a specific factory</h3>
+          <p>The proposed compiler matches operations to available resources and optimizes their sequence. Each instruction identifies a production, transport or testing task and the equipment assigned to it.</p>
+        </article>
+        <article>
+          <h3>Connect instructions to equipment</h3>
+          <p id="factory-architecture">The Factory Instruction Set Architecture (FISA) defines how to encode operations, material locations and equipment capabilities. A transport instruction can send a vehicle to collect a component. An assembly instruction tells a workstation how to fit it.</p>
+        </article>
+      </div>
+      <figure class="cpu-gallery" aria-label="Custom PC assembly">
+        <div class="cpu-diagram" id="falang-example" data-caption="1 / 3 · Custom PC assembly · FaLang program"><a title="The program maps assembly to robotic arms, inspection to a test station and transport to an automated guided vehicle." href="ifactory-falang-assembly.png" target="_blank" rel="noopener"><img src="ifactory-falang-assembly.png" loading="lazy" alt="Custom CPU and GPU assembly order mapped from FaLang to a control-flow graph and resource allocation"></a></div>
+        <div class="cpu-diagram" id="fisa-example" data-caption="2 / 3 · Custom PC assembly · FISA execution" hidden><a title="If the buffer has no CPU, an I-type instruction sends a vehicle to fetch one. An R-type instruction then directs the assembler to fit it to the motherboard." href="ifactory-fisa-execution.jpg" target="_blank" rel="noopener"><img src="ifactory-fisa-execution.jpg" loading="lazy" alt="Factory instruction fields and a conditional sequence for fetching a CPU and fitting it to a motherboard"></a></div>
+        <div class="cpu-diagram" data-caption="3 / 3 · Equipment architecture" hidden><a href="ifactory-digitization-architecture.png" target="_blank" rel="noopener"><img src="ifactory-digitization-architecture.png" loading="lazy" alt="iFactory equipment architecture"></a></div>
+        <figcaption>
+          <button type="button" aria-label="Previous assembly diagram">←</button>
+          <span aria-live="polite">1 / 3 · Custom PC assembly · FaLang program</span>
+          <button type="button" aria-label="Next assembly diagram">→</button>
+        </figcaption>
+      </figure>
+    </div>
+    <h3 class="cpu-mechanisms">Current Progress</h3>
+    <article class="factory-evidence research-route">
+      <div class="route-heading"><strong>2 of 3 stages completed</strong></div>
+      <ol aria-label="Instruction set and language research stages">
+        <li class="reached"><span class="route-point" aria-label="Completed">✓</span><strong>Factory instruction set</strong>Design and testing completed.</li>
+        <li class="reached milestone" aria-current="step"><span class="route-point" aria-label="Completed">✓</span><strong>iFactory programming language (FaLang)</strong>Design and testing completed.</li>
+        <li><span class="route-point">3</span><span class="route-next">Next</span><strong>FaLang compiler</strong>Complete the compiler design.</li>
+      </ol>
+    </article>
+    <div class="factory-evidence"><h3>Related publication</h3>
+      <p>S. Lin, J. He and M. Li, <a href="https://doi.org/10.1109/SMC63593.2026.11788304" target="_blank" rel="noopener">A DMAiS Framework for Asynchronous PiL Synchronization in Human-in-the-Loop Customized Manufacturing ↗</a>, 2026 IEEE International Conference on Systems, Man, and Cybernetics (SMC), Bellevue, WA, USA, pp. 1458–1463.</p>
+    </div>
+  </div></div>
+</section>
+<section class="factory-block" id="interactive-demos" role="tabpanel" aria-labelledby="cpu-tab" hidden>
+  <div class="container site-content-width"><div class="technology-body">
+    <h2 id="ifos-title">iFactory CPU synchronization for customized production</h2>
+    <h3 class="cpu-mechanisms">Core Approaches</h3>
+    <div class="factory-pair">
+      <div class="factory-parts">
+        <article>
+          <h3>Multi-granularity synchronization framework</h3>
+          <p>Inspired by CPU task management, the framework breaks production synchronization into coordinated decisions at different levels of detail.</p>
+        </article>
+        <article>
+          <h3>Adaptive production synchronization mechanisms</h3>
+          <p>As demand or resource availability changes, the system revises affected task assignments to match work with available resources.</p>
+        </article>
+        <article>
+          <h3>iFactory Operating System</h3>
+          <p>iFactory OS connects production requirements, schedules and equipment so workstations can carry out assigned tasks.</p>
+        </article>
+      </div>
+      <figure class="cpu-gallery" aria-label="iFactory CPU diagrams">
+        <div class="cpu-diagram" data-caption="1 / 2 · Computer CPU and iFactory CPU architectures"><a href="ifactory-cpu-architecture.png" target="_blank" rel="noopener"><img src="ifactory-cpu-architecture.png" loading="lazy" alt="Computer CPU architecture on the left and the corresponding iFactory CPU architecture on the right"></a></div>
+        <div class="cpu-diagram" data-caption="2 / 2 · iFactory CPU synchronization framework" hidden><a href="ifactory-cpu-synchronization.png" target="_blank" rel="noopener"><img src="ifactory-cpu-synchronization.png" loading="lazy" alt="Coordination across scheduling levels, from factory-wide allocation to workstation execution"></a></div>
+        <figcaption>
+          <button type="button" aria-label="Previous diagram">←</button>
+          <span aria-live="polite">1 / 2 · Computer CPU and iFactory CPU architectures</span>
+          <button type="button" aria-label="Next diagram">→</button>
+        </figcaption>
+      </figure>
+    </div>
+    <h3 class="cpu-mechanisms">Core Philosophy and Advantages of the Framework and Methods</h3><div class="cpu-philosophy"><div class="cpu-logic">
+  <strong>Core philosophy</strong>
+  <p>Drawing on multi-level task management in CPUs, the framework decomposes production synchronization into coordinated decisions at different levels of granularity.</p>
+  <p>When a disruption occurs, its scope determines which decisions require adjustment and at what level. Localized adjustments help unaffected decisions remain valid for longer.</p>
+</div>
+<div class="cpu-benefits">
+  <strong>Key advantages</strong>
+  <div class="benefit-titles" role="group" aria-label="Key advantages">
+    <button type="button" aria-pressed="true" aria-controls="benefit-description">Reduced decision-making complexity</button>
+<button type="button" aria-pressed="false" aria-controls="benefit-description">Reduced resynchronization frequency</button>
+<button type="button" aria-pressed="false" aria-controls="benefit-description">Extended decision validity window</button>
+  </div>
+  <div id="benefit-description" aria-live="polite">
+    <p>Complex global production synchronization problems are decomposed into coordinated local problems, reducing the computational complexity of individual synchronization decisions.</p>
+<p hidden>Frequent global resynchronization demands arising from uncertainties are transformed into relatively infrequent local resynchronization demands, reducing unnecessary decision updates.</p>
+<p hidden>By containing the influence of uncertainties, existing synchronization decisions remain valid for longer periods in dynamic production environments.</p>
+  </div>
+</div></div>
+    
+    <h3 class="cpu-mechanisms">Current Progress</h3>
+    <div class="factory-pair cpu-progress">
+      <article class="research-route">
+        <div class="route-heading"><strong>2 of 4 stages completed</strong></div>
+        <ol aria-label="Research stages">
+          <li class="reached"><span class="route-point" aria-label="Completed">✓</span><strong>Single-stage customized production:</strong> Production environments consisting of unrelated parallel machines.</li>
+          <li class="reached milestone" aria-current="step"><span class="route-point" aria-label="Completed">✓</span><strong>Multi-stage customized production:</strong> Production environments consisting of parallel workstations involving multiple resource types and operation stages.</li>
+          <li><span class="route-point">3</span><span class="route-next">Next</span><strong>Heterogeneous workstation environments:</strong> Production environments consisting of workstations with different manufacturing capabilities.</li>
+          <li><span class="route-point">4</span><strong>Heterogeneous distributed factories:</strong> Distributed production environments consisting of factories with different manufacturing capabilities.</li>
+        </ol>
+      </article>
+      <figure><a href="ifactory-cpu-scenario.png" target="_blank" rel="noopener"><img src="ifactory-cpu-scenario.png" alt="Custom orders, a 3D printer and finished components, with uncertainty in demand, time, machines and materials" loading="lazy"></a><figcaption><strong>Customized 3D printing scenario</strong></figcaption></figure>
+    </div>
+    <h3 class="cpu-mechanisms">iFactory CPU synchronization mechanisms and demonstrations</h3>
+    <div class="cpu-benefits mechanism-switch">
+      <div class="benefit-titles" role="group" aria-label="CPU synchronization mechanisms">
+        <button type="button" aria-pressed="true" aria-controls="oooe-description">Out-of-Order Execution (OoOE)</button>
+        <button type="button" aria-pressed="false" aria-controls="ws-description">Work Stealing (WS)</button>
+      </div>
+      <div class="mechanism-content" aria-live="polite">
+        <div id="oooe-description">
+          <p>The core principle of OoOE is to prioritize tasks that are ready for execution rather than strictly following a predefined execution sequence, while respecting task dependencies.</p><p>In customized production, this mechanism enables workstations to continue executing eligible operations using available manufacturing resources when other operations are blocked by uncertainties, thereby reducing resource idle time, mitigating the influence of uncertainties, and improving production efficiency and execution flexibility.</p>
+          <a href="ifos-demos/oooe-demo.html" target="_blank" rel="noopener">Full OoOE simulation ↗</a>
+          <a href="ifactory-oooe-workflow.png">View the assembly workflow ↗</a>
+        </div>
+        <div id="ws-description" hidden>
+          <p>The core principle of WS is to allow processing units with idle resources to proactively acquire pending tasks from other heavily loaded processing units.</p><p>In customized production, this mechanism enables workstations to dynamically share production tasks according to real-time resource states, alleviating workload imbalances arising from diverse production demands and uncertainties, thereby improving overall resource utilization and production efficiency.</p>
+          <a href="ifos-demos/work-stealing-demo.html" target="_blank" rel="noopener">Full WS simulation ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="factory-evidence">
+      <h3>Related publication</h3>
+      <ol>
+        <li>He J, Ren C, Li M, Huang GQ. From computer CPU to factory CPU: A synchronization framework for customized production. <em>Journal of Manufacturing Systems</em>, 86, 624–640, 2026.</li>
+        <li><em>CPU-inspired Granularity-based Synchronization Framework for Multi-stage Customized Production</em>. Manuscript under preparation.</li>
+      </ol>
+    </div>
+  </div></div>
+</section>
+<section class="factory-block" id="factory-logistics" role="tabpanel" aria-labelledby="logistics-tab" hidden>
+  <div class="container site-content-width"><div class="technology-body">
+    <h2 id="logistics-heading">Getting parts to the right workstation</h2>
+    <p class="factory-intro"><strong>Project objective</strong> · Help factories reduce workstation waiting times by deciding where to store frequently used parts and responding quickly to shortages, even when storage space and material handling capacity are limited.</p>
+    <h3 class="cpu-mechanisms">Core Approaches</h3>
+    <div class="factory-pair">
+      <div class="factory-parts">
+        <article id="factory-customization" style="background-color:#fff!important">
+          <h3>Organize three supply tiers</h3>
+          <p>Inspired by non-uniform memory access (NUMA), the framework uses the transport capacity between locations to plan three supply tiers: workstation racks, shared shop-floor stock and the factory warehouse.</p>
+        </article>
+        <article>
+          <h3>Adjust stock as demand changes</h3>
+          <p>Drawing on multi-queue direct memory access (DMA), the system tracks recent requests. It keeps frequently used parts at the workstation and places parts needed by several stations in shared storage.</p>
+        </article>
+        <article>
+          <h3>Borrow locally and replenish</h3>
+          <p>Using a principle from memory ballooning, a nearby station can lend surplus parts while reserving enough for its own jobs. The system records the quantity borrowed and tracks its replacement.</p>
+        </article>
+      </div>
+      <figure class="pickup-demo">
+        <div class="cpu-diagram">
+          <video controls playsinline preload="metadata" aria-label="Laboratory demonstration of material pickup at a rack">
+          <source src="ifactory-material-pickup.mp4" type="video/mp4">
+          <a href="ifactory-material-pickup.mp4">Open the material pickup demonstration</a>
+        </video>
+        </div>
+        <figcaption>A mobile robot collects parts from a rack in the lab.</figcaption>
+      </figure>
+    </div>
+    <h3 class="cpu-mechanisms">Current Progress</h3>
+    <div class="factory-pair logistics-field">
+      <figure class="cpu-gallery" aria-label="HAECO equipment positioning project">
+        <div class="cpu-diagram" data-caption="1 / 3 · Equipment positioning project team">
+          <a href="ifactory-haeco-team.png" target="_blank" rel="noopener"><img src="ifactory-haeco-team.png" alt="Project team beside the HAECO Indoor BM Equipment Locator System display" loading="lazy"></a>
+        </div>
+        <div class="cpu-diagram" data-caption="2 / 3 · HAECO hangar · Equipment positioning project" hidden>
+          <a href="ifactory-haeco-hangar.png" target="_blank" rel="noopener"><img src="ifactory-haeco-hangar.png" alt="Aircraft and maintenance equipment inside a HAECO hangar" loading="lazy"></a>
+        </div>
+        <div class="cpu-diagram" data-caption="3 / 3 · HAECO hangar panorama" hidden>
+          <a href="ifactory-haeco-panorama.png" target="_blank" rel="noopener"><img src="ifactory-haeco-panorama.png" alt="Wide view of aircraft and maintenance platforms in the hangar at night" loading="lazy"></a>
+        </div>
+        <figcaption>
+          <button type="button" aria-label="Previous HAECO photo">←</button>
+          <span aria-live="polite">1 / 3 · Equipment positioning project team</span>
+          <button type="button" aria-label="Next HAECO photo">→</button>
+        </figcaption>
+      </figure>
+      <article class="haeco-notes research-route">
+        <div class="route-heading"><strong>2 of 4 stages completed</strong></div>
+        <ol aria-label="Storage and logistics research stages">
+          <li class="reached"><span class="route-point" aria-label="Completed">✓</span><strong>Framework and simulations</strong>Simulations revealed similarities between factory material flows and computer memory access patterns.</li>
+          <li class="reached"><span class="route-point" aria-label="Completed">✓</span><strong>HAECO Hangars 1 and 2</strong>The team installed base stations and tested equipment positioning on site.</li>
+          <li class="milestone" aria-current="step"><span class="route-point">3</span><span class="route-next">In progress</span><strong>Hangar 3 and experimental setup</strong>Base station installation is underway. A scale model and custom equipment are being built for controlled trials.</li>
+          <li><span class="route-point">4</span><span class="route-next">Next</span><strong>Replenishment trials</strong>Use HAECO data to recreate shortages. Compare actual wait times for nearby transfers, shared stock and warehouse deliveries with simulation results.</li>
+        </ol>
+      </article>
+    </div>
+  </div></div>
+</section>
+
+<section class="section tsbc-section"><div class="container site-content-width"><div class="numbered-section-label eyebrow">03 / Project Progress</div><h2>Research progress and next steps</h2><div class="ifactory-progress-frame"><ol class="tsbc-stages ifactory-timeline"><li><span><time datetime="2023-06">June 2023</time></span><h3>Project kickoff</h3></li><li><span>WP1 · Planned through month 36</span><h3>Factory digitization architecture</h3><p>Unified digital twin representation and CPU-inspired factory coordination.</p></li><li><span>WP2 · Planned through month 36</span><h3>Intelligent Factory Operating System</h3><p>Operating-system abstractions and prototypes for planning, scheduling and execution control.</p></li><li><span>WP3 · Planned through month 32</span><h3>Mass-customization configurations</h3><p>Implementations in additive manufacturing and human–machine collaborative assembly.</p></li><li><span><time datetime="2026-05">May 2026</time> · Scheduled grant end</span><h3>End of the planned 36-month grant period</h3></li><li><span>Follow-on research · No date announced</span><h3>AI-enabled and distributed manufacturing</h3><p>The report proposes extending iFactory with industrial foundation models, language-model decision support, multi-agent coordination and further industrial validation.</p></li></ol></div><a href="iislab_projects.html#r54-cps">View Cyber-Physical Systems projects ↗</a></div></section>
+</main><footer><div class="container site-content-width">© 2026 IIS Lab · The Hong Kong Polytechnic University</div></footer><script>
+for (const group of document.querySelectorAll('.cpu-benefits')) {
+  const titles = group.querySelectorAll('.benefit-titles button');
+  const descriptions = group.querySelectorAll('#benefit-description > p, .mechanism-content > div');
+  titles.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      titles.forEach((title, i) => {
+        title.setAttribute('aria-pressed', String(i === index));
+        descriptions[i].hidden = i !== index;
+      });
+    });
   });
-  if (focus) tabs[index].focus();
- }
- tabs.forEach((tab,i) => {
-  tab.addEventListener('click', () => select(i,false));
-  tab.addEventListener('keydown',event => {
-   let index;
-   if(event.key === 'ArrowRight') index = (i+1)%tabs.length;
-   else if(event.key === 'ArrowLeft') index = (i+tabs.length-1)%tabs.length;
-   else if(event.key === 'Home') index = 0;
-   else if(event.key === 'End') index = tabs.length-1;
-   else return;
-   event.preventDefault();
-   select(index,true);
+}
+const researchTabs = [...document.querySelectorAll('.factory-index [role="tab"]')];
+const researchPanels = researchTabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+function selectResearchTab(index) {
+  researchTabs.forEach((tab, i) => {
+    const selected = i === index;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    const panel = researchPanels[i];
+    if (!selected && !panel.hidden) {
+      panel.querySelectorAll('video').forEach(video => video.pause());
+    }
+    panel.hidden = !selected;
   });
- });
-})();
+}
+researchTabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectResearchTab(index));
+  tab.addEventListener('keydown', event => {
+    const count = researchTabs.length;
+    const next = { ArrowLeft: (index + count - 1) % count, ArrowRight: (index + 1) % count, Home: 0, End: count - 1 }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    selectResearchTab(next);
+    researchTabs[next].focus({preventScroll:true});
+  });
+});
+function openLinkedPanel() {
+  const target = document.getElementById(location.hash.slice(1));
+  const index = researchPanels.findIndex(panel => panel.contains(target));
+  if (index >= 0) selectResearchTab(index);
+}
+openLinkedPanel();
+window.addEventListener('hashchange', openLinkedPanel);
+for (const gallery of document.querySelectorAll('.cpu-gallery')) {
+  const diagrams = gallery.querySelectorAll('.cpu-diagram');
+  const caption = gallery.querySelector('figcaption span');
+  let current = 0;
+  gallery.querySelectorAll('button').forEach((button, index) => {
+    button.addEventListener('click', () => {
+      diagrams[current].querySelector('video')?.pause();
+      diagrams[current].hidden = true;
+      current = (current + (index === 0 ? -1 : 1) + diagrams.length) % diagrams.length;
+      diagrams[current].hidden = false;
+      caption.textContent = diagrams[current].dataset.caption;
+    });
+  });
+}
 </script>
 <style id="uniform-light-blue-page-theme">
 html{background-color:#D1E6FC!important}
