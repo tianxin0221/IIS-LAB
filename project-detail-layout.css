@@ -29,3 +29,12 @@ html body main.iis-project-detail > :is(.demo-section,.section,.project-record-l
 .iis-project-detail .project-record-layout .v20-detail{padding:0;background:transparent;border:0;box-shadow:none}
 .iis-project-detail .project-record-layout .v20-detail-body{margin-top:20px}
 :root{--project-title-size:clamp(28px,4vw,62px)}
+.stages-blue-wrap {
+  box-sizing:border-box;
+  min-width:0;
+  background-color:#e2f2fc!important;
+  border-radius:16px;
+  padding:clamp(18px,2.4vw,34px);
+  margin:18px 0 24px;
+}
+.stages-blue-wrap > ol {margin-block:0!important}

@@ -652,7 +652,7 @@ html body main .tsbc-section .factory-metrics p{flex:1 1 300px;margin:0!importan
 @media(max-width:480px){.factory-index{grid-template-columns:1fr}.factory-index button{text-align:left;min-height:48px}}
 </style><style>
 
-:is(#interactive-demos,#factory-logistics) .cpu-mechanisms:has(+ .factory-pair){margin-bottom:12px}
+:is(#factory-language,#interactive-demos,#factory-logistics) .cpu-mechanisms:has(+ .factory-pair){margin-bottom:12px}
 :is(#factory-language,#interactive-demos,#factory-logistics) .factory-pair:not(.logistics-field){column-gap:16px;align-items:start}
 @media(min-width:761px){
   :is(#factory-language,#interactive-demos,#factory-logistics) .factory-pair:not(.logistics-field){grid-template-columns:minmax(0,1fr) min(42%,540px)}
@@ -723,8 +723,25 @@ html body main .tsbc-section .factory-metrics p{flex:1 1 300px;margin:0!importan
 .factory-os .os-overview ol{list-style:none;padding:0;margin:0}
 .factory-os .os-overview li{display:flex;gap:12px;align-items:baseline;border-top:1px solid #a8c9e2;padding:8px 0;font-size:14px;line-height:1.55}
 .factory-os .os-overview b{font:600 14px "Segoe UI",Arial,sans-serif;color:#245d85}
-@media(max-width:900px){.factory-os .os-screen{grid-template-columns:1fr}.factory-os .os-screen video{height:auto}}</style></head><body>
-<header class="site-header"><div class="site-header-inner"><a class="site-header-brand" href="index.html"><img alt="IIS Lab logo" src="iis-lab-logo.svg"/> </a><button aria-expanded="false" aria-label="Toggle navigation" class="site-header-toggle" id="menu">☰</button><nav aria-label="Main navigation" class="site-header-links" id="navlinks"><a href="index.html">Home</a><a class="active" aria-current="page" href="iislab_projects.html">Research</a><a href="iislab_publications.html">Publications</a><a href="iislab_people.html">People</a><a href="iislab_life.html">Lab Life</a></nav></div></header>
+@media(max-width:900px){.factory-os .os-screen{grid-template-columns:1fr}.factory-os .os-screen video{height:auto}}</style><style>.mechanism-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mechanism-pair article{background:white;border:1px solid #d7e3ec;border-radius:12px;padding:clamp(12px,1.5vw,22px);min-width:0}
+#interactive-demos .mechanism-pair h3{color:#076672;margin:0 0 14px}
+.sim-window{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid #c2d9e6;border-radius:8px;margin-bottom:16px}
+.sim-window iframe{position:absolute;inset:0;width:1280px;height:720px;max-width:none;transform-origin:top left;border:0}
+.mechanism-pair p:last-child{margin-bottom:0}
+@media(min-width:961px){
+  .mechanism-pair{row-gap:0}
+  .mechanism-pair article{display:grid;grid-template-rows:subgrid;grid-row:span 4;align-items:start}
+  .mechanism-pair article p{margin:0 0 14px}
+  .mechanism-pair article p:last-child{margin:0}
+}
+@media(max-width:960px){.mechanism-pair{grid-template-columns:1fr}}</style><style>
+@media(min-width:801px){
+  #factory-logistics .logistics-field > figure.cpu-gallery{align-self:stretch;display:grid;grid-template-rows:minmax(0,1fr) auto;row-gap:8px;min-height:0}
+  #factory-logistics .logistics-field .cpu-diagram img{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:contain}
+}
+</style></head><body>
+<header class="site-header"><div class="site-header-inner"><a class="site-header-brand" href="index.html"><img alt="IIS Lab logo" src="iis-lab-logo.svg"/> </a><button aria-expanded="false" aria-label="Toggle navigation" class="site-header-toggle" id="menu">☰</button><nav aria-label="Main navigation" class="site-header-links" id="navlinks"><a href="index.html">Home</a><a class="active" aria-current="page" href="iislab_projects.html">Projects</a><a href="iislab_publications.html">Publications</a><a href="iislab_people.html">People</a><a href="iislab_life.html">Lab Life</a></nav></div></header>
 <main class="iis-project-detail">
 <section class="project-hero"><div class="container site-content-width"><div class="eyebrow">IIS LAB / PROJECT SHOWCASE</div><h1>iFactory</h1><p class="summary">A cyber-physical factory for mass customization</p><a class="ifactory-repository" href="https://github.com/polyuiislab/iFactory-codes" target="_blank" rel="noopener noreferrer">View iFactory code on GitHub <span aria-hidden="true">↗</span></a></div></section>
 <section class="factory-block factory-os" id="demo" aria-labelledby="factory-os">
@@ -755,7 +772,7 @@ html body main .tsbc-section .factory-metrics p{flex:1 1 300px;margin:0!importan
 <section class="factory-block" id="factory-language" role="tabpanel" aria-labelledby="language-tab">
   <div class="container site-content-width"><div class="technology-body">
     <h2 id="language-heading">From a custom order to machine instructions</h2>
-    <p class="factory-intro">Two customers can order different components, tests and assembly steps. iFactory Language expresses those requirements in a common program. The instruction set connects each operation to the equipment that can perform it.</p>
+    <h3 class="cpu-mechanisms">Core Approaches</h3>
     <div class="factory-pair">
       <div class="factory-parts">
         <article>
@@ -772,12 +789,11 @@ html body main .tsbc-section .factory-metrics p{flex:1 1 300px;margin:0!importan
         </article>
       </div>
       <figure class="cpu-gallery" aria-label="Custom PC assembly">
-        <div class="cpu-diagram" id="falang-example" data-caption="1 / 3 · Custom PC assembly · FaLang program"><a title="The program maps assembly to robotic arms, inspection to a test station and transport to an automated guided vehicle." href="ifactory-falang-assembly.png" target="_blank" rel="noopener"><img src="ifactory-falang-assembly.png" loading="lazy" alt="Custom CPU and GPU assembly order mapped from FaLang to a control-flow graph and resource allocation"></a></div>
-        <div class="cpu-diagram" id="fisa-example" data-caption="2 / 3 · Custom PC assembly · FISA execution" hidden><a title="If the buffer has no CPU, an I-type instruction sends a vehicle to fetch one. An R-type instruction then directs the assembler to fit it to the motherboard." href="ifactory-fisa-execution.jpg" target="_blank" rel="noopener"><img src="ifactory-fisa-execution.jpg" loading="lazy" alt="Factory instruction fields and a conditional sequence for fetching a CPU and fitting it to a motherboard"></a></div>
-        <div class="cpu-diagram" data-caption="3 / 3 · Equipment architecture" hidden><a href="ifactory-digitization-architecture.png" target="_blank" rel="noopener"><img src="ifactory-digitization-architecture.png" loading="lazy" alt="iFactory equipment architecture"></a></div>
+        <div class="cpu-diagram" id="falang-example" data-caption="1 / 2 · Custom PC assembly · FaLang program"><a title="The program maps assembly to robotic arms, inspection to a test station and transport to an automated guided vehicle." href="ifactory-falang-assembly.png" target="_blank" rel="noopener"><img src="ifactory-falang-assembly.png" loading="lazy" alt="Custom CPU and GPU assembly order mapped from FaLang to a control-flow graph and resource allocation"></a></div>
+        <div class="cpu-diagram" id="fisa-example" data-caption="2 / 2 · Custom PC assembly · FISA execution" hidden><a title="If the buffer has no CPU, an I-type instruction sends a vehicle to fetch one. An R-type instruction then directs the assembler to fit it to the motherboard." href="ifactory-fisa-execution.jpg" target="_blank" rel="noopener"><img src="ifactory-fisa-execution.jpg" loading="lazy" alt="Factory instruction fields and a conditional sequence for fetching a CPU and fitting it to a motherboard"></a></div>
         <figcaption>
           <button type="button" aria-label="Previous assembly diagram">←</button>
-          <span aria-live="polite">1 / 3 · Custom PC assembly · FaLang program</span>
+          <span aria-live="polite">1 / 2 · Custom PC assembly · FaLang program</span>
           <button type="button" aria-label="Next assembly diagram">→</button>
         </figcaption>
       </figure>
@@ -858,28 +874,27 @@ html body main .tsbc-section .factory-metrics p{flex:1 1 300px;margin:0!importan
       <figure><a href="ifactory-cpu-scenario.png" target="_blank" rel="noopener"><img src="ifactory-cpu-scenario.png" alt="Custom orders, a 3D printer and finished components, with uncertainty in demand, time, machines and materials" loading="lazy"></a><figcaption><strong>Customized 3D printing scenario</strong></figcaption></figure>
     </div>
     <h3 class="cpu-mechanisms">iFactory CPU synchronization mechanisms and demonstrations</h3>
-    <div class="cpu-benefits mechanism-switch">
-      <div class="benefit-titles" role="group" aria-label="CPU synchronization mechanisms">
-        <button type="button" aria-pressed="true" aria-controls="oooe-description">Out-of-Order Execution (OoOE)</button>
-        <button type="button" aria-pressed="false" aria-controls="ws-description">Work Stealing (WS)</button>
-      </div>
-      <div class="mechanism-content" aria-live="polite">
-        <div id="oooe-description">
-          <p>The core principle of OoOE is to prioritize tasks that are ready for execution rather than strictly following a predefined execution sequence, while respecting task dependencies.</p><p>In customized production, this mechanism enables workstations to continue executing eligible operations using available manufacturing resources when other operations are blocked by uncertainties, thereby reducing resource idle time, mitigating the influence of uncertainties, and improving production efficiency and execution flexibility.</p>
-          <a href="ifos-demos/oooe-demo.html" target="_blank" rel="noopener">Full OoOE simulation ↗</a>
-          <a href="ifactory-oooe-workflow.png">View the assembly workflow ↗</a>
-        </div>
-        <div id="ws-description" hidden>
-          <p>The core principle of WS is to allow processing units with idle resources to proactively acquire pending tasks from other heavily loaded processing units.</p><p>In customized production, this mechanism enables workstations to dynamically share production tasks according to real-time resource states, alleviating workload imbalances arising from diverse production demands and uncertainties, thereby improving overall resource utilization and production efficiency.</p>
-          <a href="ifos-demos/work-stealing-demo.html" target="_blank" rel="noopener">Full WS simulation ↗</a>
-        </div>
-      </div>
+    <div class="mechanism-pair">
+      <article>
+        <h3>Out-of-Order Execution (OoOE)</h3>
+        <div class="sim-window"><iframe loading="lazy" title="Out-of-order task execution" src="ifos-demos/oooe-demo.html?embed=1&amp;autoplay=1&amp;loop=1"></iframe></div>
+        <p><strong>Core principle:</strong> to prioritize tasks that are ready for execution rather than strictly following a predefined execution sequence, while respecting task dependencies.</p>
+        <p><strong>Application:</strong> When missing materials or equipment failures block a task, the workstation switches to another ready operation. This flexibility reduces idle time and limits production delays.</p>
+      </article>
+      <article>
+        <h3>Work Stealing (WS)</h3>
+        <div class="sim-window"><iframe loading="lazy" title="Work sharing across three workstations" src="ifos-demos/work-stealing-demo.html?embed=1&amp;autoplay=1&amp;loop=1"></iframe></div>
+        <p><strong>Core principle:</strong> to allow processing units with idle resources to proactively acquire pending tasks from other heavily loaded processing units.</p>
+        <p><strong>Application:</strong> When workloads become uneven, idle workstations use real-time resource data to select suitable tasks from busier stations. This improves resource utilization and production efficiency.</p>
+      </article>
     </div>
     <div class="factory-evidence">
       <h3>Related publication</h3>
       <ol>
-        <li>He J, Ren C, Li M, Huang GQ. From computer CPU to factory CPU: A synchronization framework for customized production. <em>Journal of Manufacturing Systems</em>, 86, 624–640, 2026.</li>
-        <li><em>CPU-inspired Granularity-based Synchronization Framework for Multi-stage Customized Production</em>. Manuscript under preparation.</li>
+        <li>He J, Ren C, Li M, Huang GQ. <a href="https://doi.org/10.1016/j.jmsy.2026.04.009" target="_blank" rel="noopener">From computer CPU to factory CPU: A synchronization framework for customized production ↗</a>. Journal of Manufacturing Systems, 86, 624–640, 2026.</li>
+        <li>He, J., Lin, S., Li, M., &amp; Huang, G. Q. (2026, October). <a href="https://doi.org/10.1109/SMC63593.2026.11788818" target="_blank" rel="noopener">An iFactory CPU Synchronization Framework for Customized Production under Uncertainty ↗</a>. In 2026 IEEE International Conference on Systems, Man, and Cybernetics (SMC) (pp. 1464-1469). IEEE.</li>
+        <li>CPU-inspired Granularity-based Synchronization Framework for Multi-stage Customized Production. Under review.</li>
+        <li>A Computer-Inspired iFactory Operating System for Mass Customization. Under review.</li>
       </ol>
     </div>
   </div></div>
@@ -991,6 +1006,12 @@ function openLinkedPanel() {
 }
 openLinkedPanel();
 window.addEventListener('hashchange', openLinkedPanel);
+const simSize = new ResizeObserver(entries=>{
+  for(const entry of entries){
+    entry.target.firstElementChild.style.transform='scale('+entry.contentRect.width/1280+')';
+  }
+});
+document.querySelectorAll('.sim-window').forEach(box=>simSize.observe(box));
 for (const gallery of document.querySelectorAll('.cpu-gallery')) {
   const diagrams = gallery.querySelectorAll('.cpu-diagram');
   const caption = gallery.querySelector('figcaption span');
