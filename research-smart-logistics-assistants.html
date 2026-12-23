@@ -136,52 +136,32 @@
 .shipment-chat time span{color:#097ca7;letter-spacing:-3px;padding-right:3px}
 :is(#panel-0,#panel-1,#panel-2) .quotation-process li strong{display:block;color:#086572}</style><style>
 #demo [hidden]{display:none!important}
-#demo .demo-playlist{display:flex;gap:8px;margin-top:20px}
-#demo .demo-playlist button{flex:1;min-width:0;background:#e2f2fc;color:#155779;border:1px solid #a8c9e2;border-radius:8px;padding:13px 3px;font:600 clamp(14px,1.25vw,20px)/1.35 Arial,sans-serif;cursor:pointer}
-#demo .demo-playlist button[aria-pressed=true]{background:#076672;color:white;border-color:#076672}
-#demo .demo-playlist button:focus-visible{outline:3px solid #087c88;outline-offset:2px}
-#demo .project-demo-video{margin-top:12px}
-</style></head><body><header class="top"><div class="container site-content-width"><a class="logo" href="index.html">IIS Lab</a><nav class="links"><a href="index.html">Home</a><a href="iislab_projects.html">Projects</a><a href="iislab_publications.html">Publications</a><a href="iislab_people.html">People</a><a href="iislab_life.html">Lab Life</a></nav></div></header><main class="iis-project-detail"><section class="hero project-hero"><div class="container site-content-width"><div class="eyebrow">AI &amp; Agents / Smart Logistics</div><h1>SLAssIstants: Multi-Agentic Generative AI-Driven Smart Logistics Assistants for B2B Cross-border Multi-stage Multi-modal Logistics</h1><p class="summary">Three assistants for customer enquiries, shipment quotation and logistics decisions.</p><p class="duration"><b>Project Duration:</b> 31/03/2026–30/03/2028</p></div></section><section class="section main-demo demo-section" id="demo"><div class="container site-content-width"><div class="numbered-section-label eyebrow">01 / PROJECT DEMO</div><div class="demo-heading"><h2>See the system in action</h2></div><div class="demo-playlist" role="group" aria-label="Assistant demonstrations" hidden>
-  <button type="button" aria-pressed="true">Customer Assistant</button>
-  <button type="button" aria-pressed="false">Quotation Assistant</button>
-  <button type="button" aria-pressed="false">Decision Assistant</button>
-</div>
-<figure class="project-demo-video">
-  <video controls playsinline preload="metadata" aria-label="Customer Assistant" src="slassistants-customer.mp4"></video>
-  <video controls playsinline preload="metadata" aria-label="Quotation Assistant" src="slassistants-quotation.mp4" hidden></video>
-  <video controls playsinline preload="metadata" aria-label="Decision Assistant" src="slassistants-demo.mp4" hidden></video>
-</figure>
-<script>
-(()=>{
-  const menu=document.querySelector('.demo-playlist');
-  const players=[...document.querySelectorAll('#demo video')];
-  const buttons=[...menu.querySelectorAll('button')];
-  let active=0;
-  function select(index,play){
-    if(index<0)return;
-    players[active].pause();
-    active=index;
-    players.forEach((video,i)=>{
-      video.hidden=i!==index;
-      buttons[i].setAttribute('aria-pressed',String(i===index));
-    });
-    if(play)players[index].play().catch(()=>{ /* Playback can resume via native controls. */ });
-  }
-  function refresh(){
-    buttons.forEach((button,i)=>button.hidden=!!players[i].error);
-    menu.hidden=buttons.filter(button=>!button.hidden).length<2;
-    if(players[active].error)select(players.findIndex(video=>!video.error),false);
-  }
-  players.forEach((video,i)=>{
-    buttons[i].addEventListener('click',()=>select(i,true));
-    video.addEventListener('error',refresh);
-    video.addEventListener('ended',()=>{
-      if(i===active)select(players.findIndex((next,n)=>n>i&&!next.error),true);
-    });
-  });
-  refresh();
-})();
-</script></div></section><section class="section" id="logistics-assistants"><div class="container site-content-width"><div class="numbered-section-label eyebrow">02 / THE THREE ASSISTANTS</div><h2>Three assistants, from enquiry to operational response</h2><div class="tabs" role="tablist" aria-label="Project examples" style="--tab-count:3"><button class="tab" id="tab-0" role="tab" aria-selected="true" aria-controls="panel-0" tabindex="0">Customer Assistant</button><button class="tab" id="tab-1" role="tab" aria-selected="false" aria-controls="panel-1" tabindex="-1">Quotation Assistant</button><button class="tab" id="tab-2" role="tab" aria-selected="false" aria-controls="panel-2" tabindex="-1">Decision Assistant</button></div><div role="tabpanel" id="panel-0" aria-labelledby="tab-0" ><div class="case-shell run"><div class="logistics-prompt"><div>WHATSAPP · ILLUSTRATIVE ENQUIRY</div><p>Where is shipment #CB78945? Will it reach our Berlin factory before production starts at 10 am on Friday?</p></div>
+#demo .assistant-videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+#demo .assistant-video{min-width:0}
+#demo .assistant-video h3{margin:0 0 10px;padding:10px 12px;border:1px solid #a8c9e2;border-radius:8px;background-color:#e2f2fc!important;text-align:center;font:600 clamp(16px,1.4vw,21px)/1.35 Arial,sans-serif;color:#102b43}
+#demo .assistant-video .project-demo-video{margin:0;aspect-ratio:16/9;background:#102b43}
+#demo .assistant-video video{width:100%;height:100%;object-fit:contain}
+@media(max-width:760px){#demo .assistant-videos{grid-template-columns:1fr}}
+</style><link rel="stylesheet" href="main-navigation.css"></head><body><header class="site-header"><div class="site-header-inner"><a class="site-header-brand" href="index.html"><img alt="IIS Lab logo" src="iis-lab-logo.svg"/> </a><button aria-expanded="false" aria-label="Toggle navigation" class="site-header-toggle" id="menu">☰</button><nav aria-label="Main navigation" class="site-header-links" id="navlinks"><a href="index.html">Home</a><a class="active" aria-current="page" href="iislab_projects.html">Projects</a><a href="iislab_people.html">Team</a><a href="iislab_life.html">Lab Life</a></nav></div></header><main class="iis-project-detail"><section class="hero project-hero"><div class="container site-content-width"><div class="eyebrow">AI &amp; Agents / Smart Logistics</div><h1>SLAssIstants: Multi-Agentic Generative AI-Driven Smart Logistics Assistants for B2B Cross-border Multi-stage Multi-modal Logistics</h1><p class="summary">Three assistants for customer enquiries, shipment quotation and logistics decisions.</p><p class="duration"><b>Duration:</b> Mar. 31st, 2026 – Mar. 30th, 2028</p></div></section><section class="section main-demo demo-section" id="demo"><div class="container site-content-width"><div class="numbered-section-label eyebrow">01 / PROJECT DEMO</div><div class="demo-heading"><h2>See the system in action</h2></div><div class="assistant-videos">
+  <section class="assistant-video" aria-labelledby="customer-demo-title">
+    <h3 id="customer-demo-title">Customer Assistant</h3>
+    <div class="project-demo-video">
+      <video controls autoplay loop muted playsinline aria-labelledby="customer-demo-title" src="slassistants-customer.mp4"></video>
+    </div>
+  </section>
+  <section class="assistant-video" aria-labelledby="quotation-demo-title">
+    <h3 id="quotation-demo-title">Quotation Assistant</h3>
+    <div class="project-demo-video">
+      <video controls autoplay loop muted playsinline aria-labelledby="quotation-demo-title" src="slassistants-quotation.mp4"></video>
+    </div>
+  </section>
+  <section class="assistant-video" aria-labelledby="decision-demo-title">
+    <h3 id="decision-demo-title">Decision Assistant</h3>
+    <div class="project-demo-video">
+      <video controls autoplay loop muted playsinline aria-labelledby="decision-demo-title" src="slassistants-demo.mp4"></video>
+    </div>
+  </section>
+</div></div></section><section class="section" id="logistics-assistants"><div class="container site-content-width"><div class="numbered-section-label eyebrow">02 / THE THREE ASSISTANTS</div><h2>Three assistants, from enquiry to operational response</h2><div class="tabs" role="tablist" aria-label="Project examples" style="--tab-count:3"><button class="tab" id="tab-0" role="tab" aria-selected="true" aria-controls="panel-0" tabindex="0">Customer Assistant</button><button class="tab" id="tab-1" role="tab" aria-selected="false" aria-controls="panel-1" tabindex="-1">Quotation Assistant</button><button class="tab" id="tab-2" role="tab" aria-selected="false" aria-controls="panel-2" tabindex="-1">Decision Assistant</button></div><div role="tabpanel" id="panel-0" aria-labelledby="tab-0" ><div class="case-shell run"><div class="logistics-prompt"><div>WHATSAPP · ILLUSTRATIVE ENQUIRY</div><p>Where is shipment #CB78945? Will it reach our Berlin factory before production starts at 10 am on Friday?</p></div>
 <div class="case-grid">
 <div class="io"><span class="io-label">INPUT</span><div class="card">
 <div class="person">German customer · Shipment #CB78945</div>
